@@ -1835,6 +1835,20 @@ const knowledgeIllustrations = [
     "source": "https://commons.wikimedia.org/wiki/File:Likert_scale_5_point_answer.svg",
     "license": "CC0 1.0 Universal",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "slug": "ai-invoice-data-entry",
+    "section": "inputs",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Invoice_html_form_screenshot.png",
+    "width": 1919,
+    "height": 1079,
+    "maxWidth": 1000,
+    "alt": "لقطة لنموذج إنشاء فاتورة يضم رقمًا وتاريخين وحقول عميل وبنود ومجموعًا وضريبة وخصمًا وإجماليًا وأزرار حفظ",
+    "caption": "توضح الصورة الفصل بين تعريف الفاتورة ومعلومات العميل والبنود والمبالغ. إنها لقطة نموذج HTML منشورة من صاحبها، وليست صورة فاتورتنا التعليمية أو واجهة اختبرناها. لا ننفذ الأزرار الظاهرة، ولا نعتمد تنسيق تاريخها لتفسير وثيقة أخرى. عُرضت دون تعديل.",
+    "credit": "Rikulpatel1",
+    "source": "https://commons.wikimedia.org/wiki/File:Invoice_html_form_screenshot.png",
+    "license": "CC0 1.0 Universal",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 ];
 
