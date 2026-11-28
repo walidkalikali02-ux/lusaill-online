@@ -1863,6 +1863,20 @@ const knowledgeIllustrations = [
     "source": "https://commons.wikimedia.org/wiki/File:Balancing_checkbook_%26_statement.png",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "slug": "ai-budgeting-financial-forecasting",
+    "section": "scenario",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Cash-flow.png",
+    "width": 1954,
+    "height": 1404,
+    "maxWidth": 1000,
+    "alt": "جدول إنجليزي لاثني عشر شهرًا يربط رصيد النقد الافتتاحي بالمقبوضات والمدفوعات والتدفق التشغيلي والتمويل ورصيد الإقفال",
+    "caption": "يبين الجدول المنشور من The Organic Business Guide كيفية عرض توقيت التدفقات عبر الأشهر. أرقامه وبنود تمويله تخص المثال الوارد في الصورة، ولا تمثل نموذج لوسيل أو توقعات أداة أو توصية تمويل. نستخدمه لتوضيح بنية العرض فقط، وقد عرض دون تعديل.",
+    "credit": "Oftcc",
+    "source": "https://commons.wikimedia.org/wiki/File:Cash-flow.png",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   }
 ];
 
