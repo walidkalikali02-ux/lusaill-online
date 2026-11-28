@@ -1933,6 +1933,20 @@ const knowledgeIllustrations = [
     "source": "https://commons.wikimedia.org/wiki/File:Vibration_sensor_module_01.jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "slug": "computer-vision-quality-inspection",
+    "section": "capture",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/de/Ids-machine-vision-cameras-usb2-2004.jpg",
+    "width": 3000,
+    "height": 2000,
+    "maxWidth": 800,
+    "alt": "كاميرا صناعية مكعبة بواجهة سوداء وجسم فضي ومستشعر ظاهر في الفتحة الأمامية دون عدسة مركبة",
+    "caption": "توضح الصورة مكون الالتقاط في نظام رؤية آلية، ولا تعرض محطة فحص مكتملة أو منتجًا اختبرناه. عرض دون تعديل؛ وجود الصورة ليس توصية شراء أو إثباتًا لدقة جهاز بعينه.",
+    "credit": "Lg123456",
+    "source": "https://commons.wikimedia.org/wiki/File:Ids-machine-vision-cameras-usb2-2004.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
 ];
 
