@@ -1891,6 +1891,20 @@ const knowledgeIllustrations = [
     "source": "https://commons.wikimedia.org/wiki/File:Precisionrecall.svg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "slug": "ai-demand-forecast-inventory-planning",
+    "section": "inventory",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Inventory_control_-_reorder_point_and_service_level.png",
+    "width": 450,
+    "height": 334,
+    "maxWidth": 600,
+    "alt": "رسم لمستوى المخزون بخط فيروزي مسنن، وخط أمان بنفسجي ونقطة طلب حمراء ومنحنى أزرق لطلب محتمل أثناء التوريد",
+    "caption": "يميز الرسم بين مخزون الأمان والاحتياج أثناء التوريد وتغير مستوى المخزون. هو تصور مفاهيمي، لا بيانات مثالنا أو نتيجة نظام اختبرناه؛ وجود مخزون أمان لا يعني انعدام احتمال النفاد. عرض دون تعديل.",
+    "credit": "Poul G وفق سجل الرفع وتصريح صاحب العمل",
+    "source": "https://commons.wikimedia.org/wiki/File:Inventory_control_-_reorder_point_and_service_level.png",
+    "license": "الملكية العامة من صاحب العمل (PD-self)",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Inventory_control_-_reorder_point_and_service_level.png#Licensing"
   }
 ];
 
