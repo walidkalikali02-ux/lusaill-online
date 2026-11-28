@@ -1919,6 +1919,20 @@ const knowledgeIllustrations = [
     "source": "https://commons.wikimedia.org/wiki/File:Figure_illustrating_the_vehicle_routing_problem.png",
     "license": "الملكية العامة من صاحب العمل (PD-self)",
     "licenseUrl": "https://commons.wikimedia.org/wiki/File:Figure_illustrating_the_vehicle_routing_problem.png#Licensing"
+  },
+  {
+    "slug": "equipment-predictive-maintenance",
+    "section": "inputs",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Vibration_sensor_module_01.jpg",
+    "width": 2028,
+    "height": 1356,
+    "maxWidth": 800,
+    "alt": "لوحة إلكترونية زرقاء لوحدة حساس اهتزاز، عليها عنصر أسطواني أزرق ومسمار ضبط وثلاثة أطراف توصيل",
+    "caption": "صورة لوحدة حساس اهتزاز توضح جانب الاستشعار وحده؛ ليست منظومة صيانة صناعية أو دليلًا على قياس كمي معاير، ولم تولد بيانات المثال. تستخدم النسخة المقصوصة المنشورة في كومنز دون تعديل إضافي من لوسيل.",
+    "credit": "Suyash Dwivedi",
+    "source": "https://commons.wikimedia.org/wiki/File:Vibration_sensor_module_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
 ];
 
