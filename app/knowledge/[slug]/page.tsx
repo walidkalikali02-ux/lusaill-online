@@ -1905,6 +1905,20 @@ const knowledgeIllustrations = [
     "source": "https://commons.wikimedia.org/wiki/File:Inventory_control_-_reorder_point_and_service_level.png",
     "license": "الملكية العامة من صاحب العمل (PD-self)",
     "licenseUrl": "https://commons.wikimedia.org/wiki/File:Inventory_control_-_reorder_point_and_service_level.png#Licensing"
+  },
+  {
+    "slug": "ai-delivery-route-planning",
+    "section": "constraints",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Figure_illustrating_the_vehicle_routing_problem.png",
+    "width": 448,
+    "height": 297,
+    "maxWidth": 600,
+    "alt": "رسم لمستودع على هيئة مربع أبيض تتصل به جولات حمراء وزرقاء وسوداء تمر بنقاط سوداء تمثل مواقع زيارة",
+    "caption": "يوضح الرسم توزيع الزيارات على جولات تبدأ من مستودع. هو تصور لمسألة المسارات، وليس خريطة طرق أو نتيجة حالة A وB وC أو صورة من تطبيق اختبرناه. عرض دون تعديل.",
+    "credit": "PierreSelim",
+    "source": "https://commons.wikimedia.org/wiki/File:Figure_illustrating_the_vehicle_routing_problem.png",
+    "license": "الملكية العامة من صاحب العمل (PD-self)",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Figure_illustrating_the_vehicle_routing_problem.png#Licensing"
   }
 ];
 
