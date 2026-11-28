@@ -1877,6 +1877,20 @@ const knowledgeIllustrations = [
     "source": "https://commons.wikimedia.org/wiki/File:Cash-flow.png",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "slug": "ai-financial-fraud-alert-review",
+    "section": "metrics",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/26/Precisionrecall.svg",
+    "width": 440,
+    "height": 800,
+    "maxWidth": 600,
+    "alt": "رسم للدقة الإيجابية والاسترجاع يوضح العناصر ذات الصلة والمسترجعة، والإيجابيات الصحيحة والكاذبة والسلبيات الصحيحة والكاذبة",
+    "caption": "يوضح الرسم اختلاف مقام الدقة الإيجابية عن مقام الاسترجاع. نستخدمه لتفسير مقاييس المثال؛ عناصره ليست معاملات مالية أو نتائج نموذج اختبرناه. عُرض دون تعديل.",
+    "credit": "Walber؛ تعديل نصي في النسخة المنشورة من Mwarren us",
+    "source": "https://commons.wikimedia.org/wiki/File:Precisionrecall.svg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
 ];
 
