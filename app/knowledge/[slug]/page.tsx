@@ -1849,6 +1849,20 @@ const knowledgeIllustrations = [
     "source": "https://commons.wikimedia.org/wiki/File:Invoice_html_form_screenshot.png",
     "license": "CC0 1.0 Universal",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "slug": "ai-bank-reconciliation",
+    "section": "differences",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Balancing_checkbook_%26_statement.png",
+    "width": 472,
+    "height": 302,
+    "maxWidth": 600,
+    "alt": "نموذج تسوية بعمودين لكشف البنك والسجل، يضم فراغات للأرصدة وإضافات وخصومات مثل الإيداعات والشيكات والرسوم",
+    "caption": "يوضح الرسم فكرة عرض طرفي التسوية والبنود التي قد تفسر الفرق بينهما. لا يمثل كشفًا حقيقيًا أو بيانات مثالنا، وليس قالبًا محاسبيًا معتمدًا أو توجيهًا لتطبيق كل بند ظاهر فيه؛ تختار المعالجة من الوثائق الفعلية والسياسة المعتمدة. عُرض دون تعديل.",
+    "credit": "Chuck Marean",
+    "source": "https://commons.wikimedia.org/wiki/File:Balancing_checkbook_%26_statement.png",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   }
 ];
 
