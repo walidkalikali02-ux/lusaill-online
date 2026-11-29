@@ -1961,6 +1961,20 @@ const knowledgeIllustrations = [
     "source": "https://commons.wikimedia.org/wiki/File:Legal_Contract_%26_Signature_-_Warm_Tones.jpg",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  {
+    "slug": "ai-regulatory-compliance-monitoring",
+    "section": "inputs",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/9/95/Revision_controlled_project_visualization_28022019.svg",
+    "width": 527,
+    "height": 191,
+    "maxWidth": 800,
+    "alt": "مربعات مرقمة من 1 إلى 10 تتفرع وتتصل بأسهم، مع وسمين أزرقين T1 وT2 في رسم لإدارة نسخ مشروع برمجي",
+    "caption": "الرسم من إدارة نسخ البرمجيات؛ يوضح فكرة حفظ تاريخ النسخ وعلاقاتها فقط، ولا يمثل إجراءً تشريعيًا أو يحدد نسخة نافذة. عرض دون تعديل إضافي من لوسيل.",
+    "credit": "Sami Kerola، Stannered، Moxfyre، Echion2، Alpenfuchs",
+    "source": "https://commons.wikimedia.org/wiki/File:Revision_controlled_project_visualization_28022019.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   }
 ];
 
