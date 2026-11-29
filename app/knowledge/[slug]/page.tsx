@@ -1947,6 +1947,20 @@ const knowledgeIllustrations = [
     "source": "https://commons.wikimedia.org/wiki/File:Ids-machine-vision-cameras-usb2-2004.jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "slug": "ai-contract-review-capabilities-limits",
+    "section": "inputs",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Legal_Contract_%26_Signature_-_Warm_Tones.jpg/960px-Legal_Contract_%26_Signature_-_Warm_Tones.jpg",
+    "width": 960,
+    "height": 720,
+    "maxWidth": 800,
+    "alt": "قلم حبر أسود فوق أوراق اتفاق مطبوعة بإضاءة دافئة وخانات توقيع فارغة",
+    "caption": "الصورة توضح ضرورة الرجوع إلى المستند، وليست نسخة من مثالنا أو إثباتًا لمراجعة أو توقيع. عرض مصغر دون قص أو تعديل إضافي من لوسيل. رابط النسب الذي طلبه المصور ظاهر في متن هذا القسم.",
+    "credit": "Blogtrepreneur",
+    "source": "https://commons.wikimedia.org/wiki/File:Legal_Contract_%26_Signature_-_Warm_Tones.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
   }
 ];
 
