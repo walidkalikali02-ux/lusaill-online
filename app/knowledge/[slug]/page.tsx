@@ -1975,6 +1975,20 @@ const knowledgeIllustrations = [
     "source": "https://commons.wikimedia.org/wiki/File:Revision_controlled_project_visualization_28022019.svg",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "slug": "ai-monthly-management-report",
+    "section": "quality",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Charts_SVG_Example_6_-_Grouped_Bar_Chart.svg",
+    "width": 692,
+    "height": 395,
+    "maxWidth": 800,
+    "alt": "خمس مجموعات من A إلى E، في كل منها عمود أزرق وآخر أخضر، ومحور رأسي يبدأ من صفر، مع مفتاح للسلسلتين",
+    "caption": "رسم تعليمي عام لعرض سلسلتين، وليس بيانات الفرعين أو نتائج الأشهر في مثال المقال. يحتاج رسم التقرير إلى اسم المؤشر والفترة والمصدر والتغطية. عرض دون تعديل من لوسيل.",
+    "credit": "Innesw",
+    "source": "https://commons.wikimedia.org/wiki/File:Charts_SVG_Example_6_-_Grouped_Bar_Chart.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   }
 ];
 
