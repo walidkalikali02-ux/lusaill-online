@@ -12,7 +12,7 @@ export const kingsoftExcelRecovery: ArticleContentOverride[] = [
     "metaDescription": "حُذف ملف Excel من Kingsoft أو WPS؟ تعرّف على استرجاعه من سلة المحذوفات ونسخ WPS وOneDrive وFile History، وحلول الحذف النهائي دون فقد بيانات أخرى.",
     "coverImage": "https://res-academy.cache.wpscdn.com/images/seo_posts/20230321/8ef9a7152eab4e26bb8370445e3ccf51.png",
     "coverImageAlt": "لقطة شاشة من مركز مساعدة WPS Office تعرض مسار Backup and Recovery لفتح النسخ الاحتياطية",
-    "quickAnswer": "لا تبدأ بتنزيل برنامج استرجاع عشوائي. إذا اختفى ملف Excel من Kingsoft (الاسم السابق لـ WPS Office)، فافحص أولًا هل أزيل من قائمة الملفات الأخيرة فقط؛ ثم ابحث عنه في الكمبيوتر وسلة محذوفات Windows. إذا كان محذوفًا فعلًا، افتح WPS Office > Menu > Backup and Recovery > Auto Backup وابحث عن نسخة، وافحص سلة WPS Cloud إن كان محفوظًا سحابيًا. بعد ذلك جرّب File History أو سلة OneDrive. للحذف النهائي من قرص محلي توجد أداة Windows File Recovery، لكن النجاح غير مضمون. قلّل استخدام القرص فورًا إذا كان الملف لا يُعوّض.",
+    "quickAnswer": "لاسترجاع ملف Excel المحذوف من Kingsoft أو WPS Office، لا تبدأ بتنزيل برنامج استرجاع عشوائي. إذا اختفى ملف Excel من Kingsoft (الاسم السابق لـ WPS Office)، فافحص أولًا هل أزيل من قائمة الملفات الأخيرة فقط؛ ثم ابحث عنه في الكمبيوتر وسلة محذوفات Windows. إذا كان محذوفًا فعلًا، افتح WPS Office > Menu > Backup and Recovery > Auto Backup وابحث عن نسخة، وافحص سلة WPS Cloud إن كان محفوظًا سحابيًا. بعد ذلك جرّب File History أو سلة OneDrive. للحذف النهائي من قرص محلي توجد أداة Windows File Recovery، لكن النجاح غير مضمون. قلّل استخدام القرص فورًا إذا كان الملف لا يُعوّض.",
     "summaryTable": [
       {
         "label": "الحالة",
