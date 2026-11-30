@@ -2,11 +2,12 @@ import {test,beforeEach,afterEach,mock} from "node:test";
 import assert from "node:assert/strict";
 import {NextRequest} from "next/server";
 import {POST as submitLead} from "../app/api/leads/route";
+import {POST as chat} from "../app/api/chat/route";
 import {GET as listLeads,PATCH as updateLead,POST as login} from "../app/api/admin/service-orders/route";
 import {isOrderAdmin} from "../lib/order-storage";
 
 // HTTP boundary fixtures, not a hosted Supabase/Turnstile end-to-end test.
-const names=["NEXT_PUBLIC_SUPABASE_URL","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY","LUSAIL_ORDER_INTAKE_KEY","TURNSTILE_SECRET_KEY"] as const;
+const names=["NEXT_PUBLIC_SUPABASE_URL","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY","LUSAIL_ORDER_INTAKE_KEY","TURNSTILE_SECRET_KEY","LUSAIL_OPENROUTER_API_KEY"] as const;
 const original=Object.fromEntries(names.map(key=>[key,process.env[key]]));
 beforeEach(()=>{process.env.NEXT_PUBLIC_SUPABASE_URL="https://supabase.test";process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="fixture-public";process.env.LUSAIL_ORDER_INTAKE_KEY="1".repeat(64);process.env.TURNSTILE_SECRET_KEY="fixture-secret";});
 afterEach(()=>{mock.restoreAll();for(const key of names){if(original[key]===undefined)delete process.env[key];else process.env[key]=original[key];}});
@@ -75,4 +76,17 @@ test("admin sign-in keeps the token in the scoped HttpOnly cookie",async()=>{
  const response=await login(request("/api/admin/service-orders",{email:"admin@example.test",password:"fixture-password"}));
  assert.equal(response.status,200);assert.deepEqual(await response.json(),{ok:true});
  const cookie=response.headers.get("set-cookie")??"";assert.match(cookie,/HttpOnly/i);assert.match(cookie,/SameSite=strict/i);assert.match(cookie,/Path=\/api\/admin\/service-orders/);assert.match(cookie,/Max-Age=3600/);
+});
+test("quota latency is included in the chat deadline and model timeout preserves explicit answers",async()=>{
+ process.env.LUSAIL_OPENROUTER_API_KEY="fixture-model";
+ let clock=Date.now();mock.method(Date,"now",()=>clock);
+ let modelAborted=false;
+ mock.method(globalThis,"fetch",async(input:Parameters<typeof fetch>[0],init?:RequestInit)=>{
+  if(String(input).includes("consume_store_chat_quota")){clock+=6000;return json(true);}
+  assert.match(String(input),/openrouter\.ai/);
+  return new Promise<Response>((_resolve,reject)=>init?.signal?.addEventListener("abort",()=>{modelAborted=true;reject(new DOMException("Aborted","AbortError"));},{once:true}));
+ });
+ const start=performance.now();const response=await chat(request("/api/chat",{message:"عندي مطعم",answers:{}}));
+ const events=await response.text();assert.equal(modelAborted,true);assert.match(events,/"project_type":"restaurant"/);assert.match(events,/"next_field":"current_channel"/);
+ assert.ok(performance.now()-start<2000,"Model must use only the remaining half-second budget, not another 7.5 seconds");
 });

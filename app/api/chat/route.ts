@@ -26,19 +26,23 @@ async function extractWithModel(message:string,answers:StoreAnswers,market:Store
  return sanitizeMarketAnswers(json.updates,market);
 }
 export async function POST(request:Request){
+ const started=Date.now();
  if(!sameOrigin(request))return Response.json({},{status:403});
  let raw:unknown;try{raw=await readJsonBody(request,18000);}catch{return Response.json({},{status:400});}
  const parsed=chatSchema.safeParse(raw);if(!parsed.success)return Response.json({},{status:422});
  const {answers,edit,market}=parsed.data;const message=publicMessage(parsed.data.message);
  const quota=await allowStoreChat(request);if(!quota.allowed)return Response.json({},{status:429,headers:{"Retry-After":"600","Cache-Control":"no-store"}});
  // Conversation data is never written to server logs or stored before a lead is submitted.
- const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),7500);
+ // Leave network/render margin inside the client's eight-second fallback.
+ // Durable quota time is part of this deadline, not extra time before it.
+ const remaining=Math.max(0,6500-(Date.now()-started));
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),remaining);
  const encoder=new TextEncoder();
  const stream=new ReadableStream({async start(out){
   let closed=false;const send=(event:string,data:unknown)=>{if(!closed)try{out.enqueue(encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));}catch{closed=true;}};
   send("progress",{});let updates:StoreAnswers=extractLocalAnswers(message,market);
   try{
-   if(process.env.LUSAIL_OPENROUTER_API_KEY&&quota.canUseModel){
+   if(process.env.LUSAIL_OPENROUTER_API_KEY&&quota.canUseModel&&remaining>100){
     const model=await extractWithModel(message,sanitizeAnswers(answers),market,controller.signal);updates={...updates,...model};
    }
   }catch{/* Fixed questions remain the source of truth during a model or storage outage. */}

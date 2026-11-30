@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState,type FormEvent} from "react";
 import {marketPaymentMethods,type StoreMarketId} from "@/config/store-markets";
 import type content from "@/content/landing.ar.json";
-import {allowedAnswers,answerLabel,completedFields,fieldOrder,firstMissingField,leadSummary,mergeUpdates,redactSensitive,sanitizeMarketAnswers,type FieldCopy,type StoreAnswers,type StoreContact,type StoreField,type StoreMessage} from "@/lib/store-model";
+import {allowedAnswers,answerLabel,completedFields,extractLocalAnswers,fieldOrder,firstMissingField,leadSummary,mergeUpdates,redactSensitive,sanitizeMarketAnswers,type FieldCopy,type StoreAnswers,type StoreContact,type StoreField,type StoreMessage} from "@/lib/store-model";
 import {trackStore} from "@/lib/store-analytics";
 import {StoreIcon} from "./store-icon";
 import {Turnstile} from "./turnstile";
@@ -67,12 +67,12 @@ export function StoreChat({copy,siteKey,market}:{copy:ChatCopy;siteKey?:string;m
   }
   const safe=redactSensitive(draft.trim());if(safe.redacted)setNotice(copy.redacted);else setNotice("");
   const controller=new AbortController();flight.current=controller;const timer=setTimeout(()=>controller.abort(),8000);setBusy(true);setError("");
-  let updates:StoreAnswers={};let reply="";
+  let updates:StoreAnswers=extractLocalAnswers(safe.text,market);let reply="";
   try{
    const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({market,message:safe.text,answers:state.answers,...(editing&&editing!=="contact"?{edit:editing}:{})}),signal:controller.signal});
    if(!response.ok||!response.body)throw new Error("unavailable");
    const reader=response.body.getReader();const decoder=new TextDecoder();let buffer="";
-   while(true){const chunk=await reader.read();if(chunk.done)break;buffer+=decoder.decode(chunk.value,{stream:true});let end;while((end=buffer.indexOf("\n\n"))>=0){const event=buffer.slice(0,end);buffer=buffer.slice(end+2);const data=event.split("\n").find(line=>line.startsWith("data: "))?.slice(6);if(event.startsWith("event: result")&&data){const result=JSON.parse(data);updates=sanitizeMarketAnswers(result.updates,market);reply=typeof result.reply==="string"?result.reply:"";}}}
+   while(true){const chunk=await reader.read();if(chunk.done)break;buffer+=decoder.decode(chunk.value,{stream:true});let end;while((end=buffer.indexOf("\n\n"))>=0){const event=buffer.slice(0,end);buffer=buffer.slice(end+2);const data=event.split("\n").find(line=>line.startsWith("data: "))?.slice(6);if(event.startsWith("event: result")&&data){const result=JSON.parse(data);updates={...updates,...sanitizeMarketAnswers(result.updates,market)};reply=typeof result.reply==="string"?result.reply:"";}}}
   }catch{/* Fixed local questions and chips remain available after every AI failure. */}
   finally{clearTimeout(timer);if(flight.current===controller){flight.current=null;setBusy(false);commit(updates,safe.text,null,reply);}}
  }
