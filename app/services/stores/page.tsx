@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import copy from "@/content/landing.ar.json";
+import {getStoreCopy} from "@/lib/store-copy";
+import {activeStoreMarket,enabledStoreMarkets,storeMarkets} from "@/config/store-markets";
+const copy=getStoreCopy();
 import { interpolatePricing as text } from "@/config/pricing";
 import { StoreChat } from "./store-chat";
 import { SavingsCalculator } from "./savings-calculator";
@@ -8,15 +10,15 @@ import s from "./stores.module.css";
 import {pageAlternates} from "@/lib/page-alternates";
 
 export const metadata: Metadata = {
- title: { absolute: copy.meta_title }, description: text(copy.meta_description),
+ title: { absolute: text(copy.meta_title) }, description: text(copy.meta_description),
  alternates: pageAlternates("/services/stores"),
- openGraph: { title: copy.meta_title, description: text(copy.meta_description), url: "/services/stores", type: "website", images: [{ url: "/services/stores/opengraph-image", width: 1200, height: 630 }] },
- twitter: { card: "summary_large_image", title: copy.meta_title, description: text(copy.meta_description), images: ["/services/stores/opengraph-image"] },
+ openGraph: { title: text(copy.meta_title), description: text(copy.meta_description), url: "/services/stores", type: "website", images: [{ url: "/services/stores/opengraph-image", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: text(copy.meta_title), description: text(copy.meta_description), images: ["/services/stores/opengraph-image"] },
 };
 
 export default function StoresPage() {
  const schema = { "@context": "https://schema.org", "@graph": [
-  { "@type": "Service", name: "متاجر لوسيل", url: "https://www.lusaill.online/services/stores", serviceType: "إنشاء وإدارة المتاجر الإلكترونية", provider: { "@id": "https://www.lusaill.online/#organization" }, areaServed: ["KW", "QA", "SA", "AE", "BH", "OM"] },
+  { "@type": "Service", name: "متاجر لوسيل", url: "https://www.lusaill.online/services/stores", serviceType: "إنشاء وإدارة المتاجر الإلكترونية", provider: { "@id": "https://www.lusaill.online/#organization" }, areaServed: enabledStoreMarkets().map(id=>storeMarkets[id].countryCode) },
   { "@type": "FAQPage", mainEntity: copy.faq.map(item => ({ "@type": "Question", name: text(item.question), acceptedAnswer: { "@type": "Answer", text: text(item.answer) } })) }
  ] };
  return <main id="main-content" data-stores-landing className={s.root}>
@@ -55,7 +57,7 @@ export default function StoresPage() {
 <span className={s.design23}>{text(copy.hero_span_9)}</span>
 </div>
 </div>
-<StoreChat copy={copy.chat} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} /></section>
+<StoreChat market={activeStoreMarket.id} copy={copy.chat} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} /></section>
 
 <section aria-label="لمحة سريعة" className={s.design24}><div className={s.design25}><div className={s.design26}><strong className={s.design27}>{text(copy.facts_strong_1)}</strong>
 <span className={s.design28}>{text(copy.facts_span_1)}</span>

@@ -1,9 +1,38 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {calculateSavings,interpolatePricing,pricing} from "../config/pricing";
+import {calculateSavings,interpolatePricing,pricing,formatMoney,getMarketPricing} from "../config/pricing";
 import {firstMissingField,completedFields,extractLocalAnswers,mergeUpdates,normalizePhone,parseContact,publicMessage,redactSensitive,sanitizeAnswers} from "../lib/store-model";
 import {leadSchema,chatSchema} from "../lib/store-validation";
 import {sameOrigin} from "../lib/request-origin";
+import {activeStoreMarket,enabledStoreMarkets,marketPaymentMethods,storeMarkets} from "../config/store-markets";
+import {storeMarketPrices} from "../config/pricing";
+import {getStoreCopy} from "../lib/store-copy";
+import {sanitizeMarketAnswers} from "../lib/store-model";
+
+test("Qatar is the only launched market and future markets do not inherit Qatar prices",()=>{
+ assert.equal(activeStoreMarket.id,"qa");assert.deepEqual(enabledStoreMarkets(),["qa"]);
+ assert.equal(pricing.currencyCode,"QAR");assert.equal(pricing.currency,"ريال قطري");
+ assert.equal(storeMarkets.ae.currency.code,"AED");assert.equal(storeMarkets.sa.currency.code,"SAR");assert.equal(storeMarkets.kw.currency.code,"KWD");
+ for(const id of ["ae","sa","kw"] as const){assert.equal(storeMarketPrices[id],null);assert.equal(getMarketPricing(id).packages.launch.annualPrice,null);}
+ assert.equal(formatMoney(12.345,"kw"),"12.345 دينار كويتي");assert.equal(formatMoney(12.345,"qa"),"12.35 ريال قطري");
+});
+test("country copy, phones, payments and currency resolve from the selected market",()=>{
+ const qa=getStoreCopy();const rendered=interpolatePricing(JSON.stringify(qa));
+ assert.ok(rendered.includes("في قطر"));assert.ok(rendered.includes("ريال قطري"));assert.ok(rendered.includes("+97455123456"));
+ assert.ok(!rendered.includes("الكويت"));assert.ok(!rendered.includes("KNET"));assert.ok(!rendered.includes("MyFatoorah"));assert.ok(!rendered.includes("{{"));
+ assert.deepEqual(qa.chat.fields.find(f=>f.key==="payment_methods")!.options.map(o=>o.value),["cards","apple_pay","cod","all"]);
+ assert.ok(getStoreCopy("kw").chat.fields.find(f=>f.key==="payment_methods")!.options.some(o=>o.value==="knet"));
+ assert.equal(getStoreCopy("ae").hero_span_1,"للمشاريع في الإمارات");
+});
+test("Qatar cannot acquire Kuwait-only payments from text, model output or a forged lead",()=>{
+ assert.ok(!marketPaymentMethods("qa").includes("knet"));
+ assert.deepEqual(extractLocalAnswers("KNET"),{});
+ assert.deepEqual(sanitizeMarketAnswers({payment_methods:["knet","cards"]},"qa"),{payment_methods:["cards"]});
+ assert.deepEqual(extractLocalAnswers("كل ما سبق").payment_methods,["cards","apple_pay","cod"]);
+ assert.equal(chatSchema.safeParse({market:"kw",message:"test",answers:{}}).success,false);
+ assert.equal(chatSchema.safeParse({market:"qa",message:"test",answers:{payment_methods:["knet"]}}).success,false);
+ assert.equal(chatSchema.safeParse({market:"unknown",message:"test",answers:{}}).success,false);
+});
 test("same-origin accepts the actual HTTP host after Next loopback normalization and rejects foreign origins",()=>{
  const request=(origin:string,host="127.0.0.1:4173")=>new Request("http://localhost:4173/api/chat",{headers:{origin,host,"x-forwarded-host":"evil.test"}});
  assert.equal(sameOrigin(request("http://127.0.0.1:4173")),true);
@@ -12,7 +41,7 @@ test("same-origin accepts the actual HTTP host after Next loopback normalization
  assert.equal(sameOrigin(request("null")),false);
  assert.equal(sameOrigin(request("http://127.0.0.1:4173/path")),false);
 });
-const answers={project_type:"restaurant",current_channel:"delivery_apps",product_count:"50_300",payment_methods:["knet","apple_pay"],delivery_method:"delivery_company",branding_status:"ready",package:"identity",launch_timeline:"1_month"};
+const answers={project_type:"restaurant",current_channel:"delivery_apps",product_count:"50_300",payment_methods:["cards","apple_pay"],delivery_method:"delivery_company",branding_status:"ready",package:"identity",launch_timeline:"1_month"};
 test("specified calculator cases and zero floor",()=>{
  assert.deepEqual(calculateSavings(5000,25),{yearlyCommission:15000,firstYearSaving:12000});
  assert.deepEqual(calculateSavings(3000,20),{yearlyCommission:7200,firstYearSaving:4200});
@@ -27,33 +56,33 @@ test("first missing field is derived from gaps and respects a preselected packag
  assert.equal(firstMissingField({package:"identity",current_channel:"instagram"}),"project_type");
  assert.equal(firstMissingField(sanitizeAnswers(answers)),undefined);
  assert.equal(completedFields(sanitizeAnswers(answers),null),8);
- assert.equal(completedFields(sanitizeAnswers(answers),{name:"سارة",whatsapp:"+96590000000"}),9);
+ assert.equal(completedFields(sanitizeAnswers(answers),{name:"سارة",whatsapp:"+97455123456"}),9);
 });
 test("unknown model values and prototype keys cannot become answers",()=>{
- assert.deepEqual(sanitizeAnswers(JSON.parse('{"__proto__":{"admin":true},"project_type":"admin","package":"identity","payment_methods":["wire","knet","knet"]}')),{package:"identity",payment_methods:["knet"]});
+ assert.deepEqual(sanitizeAnswers(JSON.parse('{"__proto__":{"admin":true},"project_type":"admin","package":"identity","payment_methods":["wire","cards","cards"]}')),{package:"identity",payment_methods:["cards"]});
  assert.deepEqual(sanitizeAnswers({payment_methods:[]}),{});
 });
 test("an edit changes one field and preserves the rest",()=>{
  const before=sanitizeAnswers(answers);const next=mergeUpdates(before,{package:"launch",current_channel:"none"},"package");
- assert.equal(next.package,"launch");assert.equal(next.current_channel,"delivery_apps");assert.deepEqual(next.payment_methods,["knet","apple_pay"]);
+ assert.equal(next.package,"launch");assert.equal(next.current_channel,"delivery_apps");assert.deepEqual(next.payment_methods,["cards","apple_pay"]);
 });
 test("multiple explicit details can fill multiple fields even during AI outage",()=>{
  const result=extractLocalAnswers("عندي مطعم أبيع عبر تطبيقات التوصيل، 200 صنف، هوية جاهزة، شركة توصيل، باقة هوية، خلال شهر");
  assert.equal(result.project_type,"restaurant");assert.equal(result.current_channel,"delivery_apps");assert.equal(result.product_count,"50_300");assert.equal(result.branding_status,"ready");assert.equal(result.delivery_method,"delivery_company");assert.equal(result.package,"identity");assert.equal(result.launch_timeline,"1_month");
 });
 test("WhatsApp requires a real international number and Arabic digits normalize",()=>{
- assert.equal(normalizePhone("+٩٦٥ ٩٠٠٠٠٠٠٠"),"+96590000000");assert.equal(normalizePhone("90000000"),null);assert.equal(normalizePhone("+965123"),null);
- assert.deepEqual(parseContact("سارة، +96590000000"),{name:"سارة",whatsapp:"+96590000000"});assert.equal(parseContact("سارة، 90000000"),null);
+ assert.equal(normalizePhone("+٩٧٤ ٥٥١٢٣٤٥٦"),"+97455123456");assert.equal(normalizePhone("90000000"),null);assert.equal(normalizePhone("+965123"),null);
+ assert.deepEqual(parseContact("سارة، +97455123456"),{name:"سارة",whatsapp:"+97455123456"});assert.equal(parseContact("سارة، 90000000"),null);
 });
 test("sensitive data is redacted before logging or model submission",()=>{
  const value=redactSensitive("كلمة المرور: secret42 ورقم البطاقة 4111111111111111");assert.equal(value.redacted,true);assert.ok(!value.text.includes("secret42"));assert.ok(!value.text.includes("4111111111111111"));
- assert.ok(!publicMessage("راسلني sara@example.com +96590000000").includes("sara@example.com"));assert.ok(!publicMessage("+96590000000").includes("90000000"));
+ assert.ok(!publicMessage("راسلني sara@example.com +97455123456").includes("sara@example.com"));assert.ok(!publicMessage("+97455123456").includes("90000000"));
 });
 test("lead schema rejects missing answers, invalid phone, duplicates and excessive messages",()=>{
- const good={id:"ccaf7767-099a-4b69-8016-88b0f1b3b9af",answers,contact:{name:"سارة",whatsapp:"+96590000000"},transcript:[],turnstileToken:"test",consent:true,website:""};
+ const good={id:"ccaf7767-099a-4b69-8016-88b0f1b3b9af",answers,contact:{name:"سارة",whatsapp:"+97455123456"},transcript:[],turnstileToken:"test",consent:true,website:""};
  assert.equal(leadSchema.safeParse(good).success,true);
  assert.equal(leadSchema.safeParse({...good,contact:{name:"سارة",whatsapp:"90000000"}}).success,false);
- assert.equal(leadSchema.safeParse({...good,answers:{...answers,payment_methods:["knet","knet"]}}).success,false);
+ assert.equal(leadSchema.safeParse({...good,answers:{...answers,payment_methods:["cards","cards"]}}).success,false);
  assert.equal(leadSchema.safeParse({...good,answers:{...answers,package:"unknown"}}).success,false);
  assert.equal(chatSchema.safeParse({message:"x".repeat(1001),answers:{}}).success,false);
 });

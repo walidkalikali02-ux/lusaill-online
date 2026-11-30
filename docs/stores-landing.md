@@ -40,3 +40,15 @@ Before production:
 `npm run test:stores`, `npm run lint`, `npm run seo:qa`, `npm run build`, `node tests/stores-http.mjs http://127.0.0.1:4175`, `node scripts/check-site.mjs http://127.0.0.1:4175 --skip-external-images`.
 
 The HTTP test is local-only and expects missing integration credentials; it never creates a real lead. A separate isolated PostgreSQL fixture validated migration syntax, anonymous access denial, invalid secret denial, idempotency, quota, admin RLS/column grants and retention. It does not replace hosted Supabase/PostgREST testing.
+
+## Markets — Qatar first
+
+The default service territory is Qatar (`qa`), with QAR/ريال قطري, +974 examples and Qatar delivery coverage. The existing launch price remains 3,000 QAR; no currency conversion is applied. `config/store-markets.ts` centralizes country identity, currency precision, phone examples, payment categories, delivery wording, locale/time zone and enablement. `config/pricing.ts` contains explicit market prices and durations. UAE (`ae`), Saudi Arabia (`sa`) and Kuwait (`kw`) are registered but disabled and unpriced. New markets can be added to this registry and the price configuration without rewriting landing components.
+
+`getStoreCopy` resolves country-specific copy; the page title, structured data, calculator, assistant and social image use the active market. The public page currently targets only Qatar and does not display a future-market selector. Enabling a future market requires approved local pricing and commercial/payment/delivery review. Changing the default market then selects its configuration at build time; simultaneous country routes can reuse these helpers when that expansion is launched.
+
+Card, Apple Pay and cash-on-delivery choices describe merchant requirements, not an assertion that a particular provider is already contracted. Gateway availability is subject to the chosen provider. KNET remains a Kuwait-specific option in the registry and cannot appear in Qatar answers, model extraction or accepted leads.
+
+Each request stores `market` and `currency_code`, computed by the server, and its brief includes both. Admin lists can filter by market. SQL checks enforce matching market/currency pairs and prohibit Kuwait-only payments outside Kuwait. The initial migration is still unapplied, so these fields are incorporated into that pending migration; no hosted rows were rewritten.
+
+Draft storage is namespaced by market (`lusail-store-request-v2:<market>`), preventing the previous Kuwait-oriented draft from being restored into the Qatar conversation. International E.164 contact validation still accepts customers with a valid overseas phone number.

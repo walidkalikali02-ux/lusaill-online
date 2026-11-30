@@ -1,7 +1,8 @@
 "use client";
 import {useEffect,useRef,useState,type FormEvent} from "react";
+import {marketPaymentMethods,type StoreMarketId} from "@/config/store-markets";
 import type content from "@/content/landing.ar.json";
-import {allowedAnswers,answerLabel,completedFields,fieldOrder,firstMissingField,leadSummary,mergeUpdates,parseContact,redactSensitive,sanitizeAnswers,type FieldCopy,type StoreAnswers,type StoreContact,type StoreField,type StoreMessage} from "@/lib/store-model";
+import {allowedAnswers,answerLabel,completedFields,fieldOrder,firstMissingField,leadSummary,mergeUpdates,parseContact,redactSensitive,sanitizeMarketAnswers,type FieldCopy,type StoreAnswers,type StoreContact,type StoreField,type StoreMessage} from "@/lib/store-model";
 import {trackStore} from "@/lib/store-analytics";
 import {StoreIcon} from "./store-icon";
 import {Turnstile} from "./turnstile";
@@ -9,8 +10,10 @@ import s from "./interactive.module.css";
 
 type ChatCopy=typeof content.chat;
 type Session={answers:StoreAnswers;contact:StoreContact|null;messages:StoreMessage[];id:string;receipt:string};
-const sessionKey="lusail-store-request-v1";
-export function StoreChat({copy,siteKey}:{copy:ChatCopy;siteKey?:string}) {
+
+export function StoreChat({copy,siteKey,market}:{copy:ChatCopy;siteKey?:string;market:StoreMarketId}) {
+ const sessionKey=`lusail-store-request-v2:${market}`;
+ const paymentMethods=marketPaymentMethods(market);
  const fields=copy.fields as FieldCopy[];
  const initial:Session={answers:{},contact:null,messages:[{role:"assistant",text:fields[0].question}],id:"",receipt:""};
  const [state,setState]=useState<Session>(initial);const [ready,setReady]=useState(false);
@@ -22,13 +25,13 @@ export function StoreChat({copy,siteKey}:{copy:ChatCopy;siteKey?:string}) {
  const reviewing=!active&&!state.receipt;const completed=completedFields(state.answers,state.contact);
  useEffect(()=>{
   Promise.resolve().then(()=>{
-   try{const saved=JSON.parse(sessionStorage.getItem(sessionKey)??"null");if(saved){const answers=sanitizeAnswers(saved.answers);const contact=saved.contact?parseContact(`${saved.contact.name}, ${saved.contact.whatsapp}`):null;const messages=Array.isArray(saved.messages)?saved.messages.filter((m:StoreMessage)=>["assistant","user"].includes(m.role)&&typeof m.text==="string"&&m.text.length<=1000).slice(-100):initial.messages;setState({answers,contact,messages:messages.length?messages:initial.messages,id:typeof saved.id==="string"?saved.id:"",receipt:typeof saved.receipt==="string"?saved.receipt:""});started.current=Object.keys(answers).length>0;}}
+   try{const saved=JSON.parse(sessionStorage.getItem(sessionKey)??"null");if(saved){const answers=sanitizeMarketAnswers(saved.answers,market);const contact=saved.contact?parseContact(`${saved.contact.name}, ${saved.contact.whatsapp}`):null;const messages=Array.isArray(saved.messages)?saved.messages.filter((m:StoreMessage)=>["assistant","user"].includes(m.role)&&typeof m.text==="string"&&m.text.length<=1000).slice(-100):initial.messages;setState({answers,contact,messages:messages.length?messages:initial.messages,id:typeof saved.id==="string"?saved.id:"",receipt:typeof saved.receipt==="string"?saved.receipt:""});started.current=Object.keys(answers).length>0;}}
    catch{/* A blocked or corrupt browser store never prevents a new conversation. */}setReady(true);
   });
  // The initial welcome is stable for this mounted, server-provided copy.
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[]);
- useEffect(()=>{if(ready)try{sessionStorage.setItem(sessionKey,JSON.stringify(state));}catch{/* Storage may be unavailable in private sessions. */}},[ready,state]);
+ useEffect(()=>{if(ready)try{sessionStorage.setItem(sessionKey,JSON.stringify(state));}catch{/* Storage may be unavailable in private sessions. */}},[ready,state,sessionKey]);
  useEffect(()=>{if(pane.current)pane.current.scrollTop=pane.current.scrollHeight;},[state.messages,busy]);
  useEffect(()=>{if(reviewing&&!reviewed.current){reviewed.current=true;trackStore("chat_review",{package:state.answers.package??"help"});}if(!reviewing)reviewed.current=false;},[reviewing,state.answers.package]);
  useEffect(()=>{
@@ -48,7 +51,7 @@ export function StoreChat({copy,siteKey}:{copy:ChatCopy;siteKey?:string}) {
  }
  function choose(value:string){
   if(busy||!field)return;
-  if(field.key==="payment_methods"){setMethods(current=>value==="all"?[...allowedAnswers.payment_methods]:current.includes(value)?current.filter(v=>v!==value):[...current,value]);return;}
+  if(field.key==="payment_methods"){setMethods(current=>value==="all"?[...paymentMethods]:current.includes(value)?current.filter(v=>v!==value):[...current,value]);return;}
   commit({[field.key]:value},field.options.find(o=>o.value===value)!.label);
  }
  async function send(event:FormEvent){
@@ -59,10 +62,10 @@ export function StoreChat({copy,siteKey}:{copy:ChatCopy;siteKey?:string}) {
   const controller=new AbortController();flight.current=controller;const timer=setTimeout(()=>controller.abort(),8000);setBusy(true);setError("");
   let updates:StoreAnswers={};let reply="";
   try{
-   const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:safe.text,answers:state.answers,...(editing&&editing!=="contact"?{edit:editing}:{})}),signal:controller.signal});
+   const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({market,message:safe.text,answers:state.answers,...(editing&&editing!=="contact"?{edit:editing}:{})}),signal:controller.signal});
    if(!response.ok||!response.body)throw new Error("unavailable");
    const reader=response.body.getReader();const decoder=new TextDecoder();let buffer="";
-   while(true){const chunk=await reader.read();if(chunk.done)break;buffer+=decoder.decode(chunk.value,{stream:true});let end;while((end=buffer.indexOf("\n\n"))>=0){const event=buffer.slice(0,end);buffer=buffer.slice(end+2);const data=event.split("\n").find(line=>line.startsWith("data: "))?.slice(6);if(event.startsWith("event: result")&&data){const result=JSON.parse(data);updates=sanitizeAnswers(result.updates);reply=typeof result.reply==="string"?result.reply:"";}}}
+   while(true){const chunk=await reader.read();if(chunk.done)break;buffer+=decoder.decode(chunk.value,{stream:true});let end;while((end=buffer.indexOf("\n\n"))>=0){const event=buffer.slice(0,end);buffer=buffer.slice(end+2);const data=event.split("\n").find(line=>line.startsWith("data: "))?.slice(6);if(event.startsWith("event: result")&&data){const result=JSON.parse(data);updates=sanitizeMarketAnswers(result.updates,market);reply=typeof result.reply==="string"?result.reply:"";}}}
   }catch{/* Fixed local questions and chips remain available after every AI failure. */}
   finally{clearTimeout(timer);if(flight.current===controller){flight.current=null;setBusy(false);commit(updates,safe.text,null,reply);}}
  }
@@ -73,7 +76,7 @@ export function StoreChat({copy,siteKey}:{copy:ChatCopy;siteKey?:string}) {
   setBusy(true);setError("");const id=state.id||crypto.randomUUID();setState(current=>({...current,id}));
   try{
    const url=new URL(location.href);const origin=sessionStorage.getItem("lusail-store-source");const utm=origin?JSON.parse(origin):{source:url.searchParams.get("utm_source")??undefined,medium:url.searchParams.get("utm_medium")??undefined,campaign:url.searchParams.get("utm_campaign")??undefined,referrer:document.referrer?new URL(document.referrer).origin:undefined};
-   const response=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,answers:state.answers,contact:state.contact,summary:leadSummary(state.answers,fields),transcript:state.messages,utm,turnstileToken:token,consent:true,website:""}),signal:AbortSignal.timeout(16000)});
+   const response=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,market,answers:state.answers,contact:state.contact,summary:leadSummary(state.answers,fields),transcript:state.messages,utm,turnstileToken:token,consent:true,website:""}),signal:AbortSignal.timeout(16000)});
    const data=await response.json();if(!response.ok)throw new Error(data.error??copy.genericError);
    setState(current=>({...current,receipt:data.id}));trackStore("lead_submit",{package:state.answers.package??"help",project_type:state.answers.project_type??"product_store"});
   }catch(error){setError(error instanceof Error?error.message:copy.genericError);setToken("");setCaptchaVersion(v=>v+1);}finally{setBusy(false);}
@@ -83,7 +86,7 @@ export function StoreChat({copy,siteKey}:{copy:ChatCopy;siteKey?:string}) {
   <header className={s.chatHeader}><div className={s.chatIdentity}><span className={s.assistantIcon}><StoreIcon name="sparkles"/></span><span><strong>{copy.title}</strong><small>{copy.subtitle}</small></span></div><div className={s.chatProgress}><span>{completed} {copy.progressSeparator} 9</span>{state.messages.length>1&&<button type="button" onClick={restart} disabled={busy}>{copy.restart}</button>}</div></header>
   <div className={s.messages} ref={pane} role="log" aria-live="polite" aria-relevant="additions" aria-label={copy.subtitle}>{state.messages.map((message,i)=><div className={message.role==="user"?s.userBubble:s.botBubble} key={i}>{message.text}</div>)}{busy&&!reviewing&&<span className={s.typing} role="status">{copy.typing}</span>}</div>
   {active&&!state.receipt&&<div className={s.chatControls}>
-   {field&&<div className={s.chips} aria-label={field.question}>{field.options.map(option=><button type="button" disabled={busy||!ready} aria-pressed={field.key==="payment_methods"?(option.value==="all"?methods.length===3:methods.includes(option.value)):false} onClick={()=>choose(option.value)} key={option.value}>{option.label}</button>)}</div>}
+   {field&&<div className={s.chips} aria-label={field.question}>{field.options.map(option=><button type="button" disabled={busy||!ready} aria-pressed={field.key==="payment_methods"?(option.value==="all"?methods.length===paymentMethods.length:methods.includes(option.value)):false} onClick={()=>choose(option.value)} key={option.value}>{option.label}</button>)}</div>}
    {active==="payment_methods"&&<div className={s.multiSelect}><small>{copy.multi}</small><button className={s.primary} type="button" disabled={!methods.length||busy} onClick={()=>commit({payment_methods:methods},answerLabel(field!,methods))}>{copy.next}</button></div>}
    <form onSubmit={send} className={s.messageForm}><label className={s.srOnly} htmlFor="store-message">{active==="contact"?copy.contactLabel:copy.messageLabel}</label><input id="store-message" ref={input} value={draft} onChange={event=>setDraft(event.target.value)} placeholder={active==="contact"?copy.contactPlaceholder:copy.placeholder} maxLength={1000} disabled={busy} autoComplete="off" aria-invalid={!!error} aria-describedby="store-chat-notice"/><button type="submit" className={s.send} aria-label={copy.send} disabled={busy||!draft.trim()}><StoreIcon name="send"/></button></form>
   </div>}

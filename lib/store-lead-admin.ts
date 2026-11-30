@@ -2,14 +2,16 @@ import "server-only";
 import {NextResponse,type NextRequest} from "next/server";
 import {z} from "zod";
 import {isOrderAdmin,supabaseRequest} from "./order-storage";
+import {isStoreMarketId} from "@/config/store-markets";
 import {storeStatuses} from "./store-model";
 const fail=(status:number,error:string)=>NextResponse.json({error},{status,headers:{"Cache-Control":"no-store"}});
 export async function listStoreLeads(request:NextRequest,token:string){
  try{
   if(!await isOrderAdmin(token))return fail(401,"سجّل الدخول بحساب الإدارة.");
-  const f=request.nextUrl.searchParams;const page=Number(f.get("page")??0);const status=f.get("status")??"";const pack=f.get("package")??"";
-  if(!Number.isSafeInteger(page)||page<0||page>10000||(status&&!Object.hasOwn(storeStatuses,status))||(pack&&!["launch","identity","custom","help"].includes(pack)))return fail(400,"خيارات البحث غير صالحة.");
-  const params=new URLSearchParams({select:"id,created_at,updated_at,project_type,package,contact_name,whatsapp,summary,status,notes,utm_source",order:"created_at.desc,id.desc",limit:"26",offset:String(page*25)});
+  const f=request.nextUrl.searchParams;const page=Number(f.get("page")??0);const status=f.get("status")??"";const pack=f.get("package")??"";const market=f.get("market")??"";
+  if((market&&!isStoreMarketId(market))||!Number.isSafeInteger(page)||page<0||page>10000||(status&&!Object.hasOwn(storeStatuses,status))||(pack&&!["launch","identity","custom","help"].includes(pack)))return fail(400,"خيارات البحث غير صالحة.");
+  const params=new URLSearchParams({select:"id,created_at,updated_at,market,currency_code,project_type,package,contact_name,whatsapp,summary,status,notes,utm_source",order:"created_at.desc,id.desc",limit:"26",offset:String(page*25)});
+  if(market)params.set("market","eq."+market);
   if(status)params.set("status","eq."+status);if(pack)params.set("package","eq."+pack);
   const detail=f.get("id");if(detail){if(!z.uuid().safeParse(detail).success)return fail(400,"معرّف الطلب غير صالح.");params.set("id","eq."+detail);params.set("select","*");}
   const response=await supabaseRequest(`/rest/v1/leads?${params}`,{headers:{Prefer:"count=exact"}},token);

@@ -7,10 +7,14 @@ create table public.leads (
   id uuid primary key,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
+  market text not null default 'qa' check (market in ('qa','ae','sa','kw')),
+  currency_code text not null default 'QAR',
+  constraint leads_market_currency check ((market,currency_code) in (('qa','QAR'),('ae','AED'),('sa','SAR'),('kw','KWD'))),
   project_type text not null check (project_type in ('product_store','restaurant','services','migration')),
   current_channel text not null check (current_channel in ('instagram','delivery_apps','platform','none')),
   product_count text not null check (product_count in ('lt_50','50_300','gt_300')),
-  payment_methods text[] not null check (cardinality(payment_methods) between 1 and 3 and payment_methods <@ array['knet','apple_pay','cod']::text[]),
+  payment_methods text[] not null check (cardinality(payment_methods) between 1 and 4 and payment_methods <@ array['cards','knet','apple_pay','cod']::text[]),
+  constraint leads_market_payments check (market='kw' or not ('knet'=any(payment_methods))),
   delivery_method text not null check (delivery_method in ('own_driver','delivery_company','pickup','undecided')),
   branding_status text not null check (branding_status in ('ready','logo_only','needs_branding')),
   package text not null check (package in ('launch','identity','custom','help')),
@@ -29,6 +33,7 @@ create table public.leads (
 );
 create index leads_created_idx on public.leads (created_at desc, id desc);
 create index leads_filters_idx on public.leads (status, package, created_at desc);
+create index leads_market_idx on public.leads (market,created_at desc);
 create index leads_source_idx on public.leads (source_hash, created_at);
 alter table public.leads enable row level security;
 revoke all on public.leads from public, anon, authenticated;
@@ -83,12 +88,12 @@ begin
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(client_hash,0));
   select * into existing from public.leads where id=(lead_record->>'id')::uuid;
   if found then
-    if existing.source_hash=client_hash and existing.whatsapp=lead_record->>'whatsapp' and existing.contact_name=lead_record->>'contact_name' and existing.summary=lead_record->>'summary' then return existing.id; end if;
+    if existing.source_hash=client_hash and existing.market=lead_record->>'market' and existing.currency_code=lead_record->>'currency_code' and existing.whatsapp=lead_record->>'whatsapp' and existing.contact_name=lead_record->>'contact_name' and existing.summary=lead_record->>'summary' then return existing.id; end if;
     raise exception using errcode='PT409',message='Request identifier already used';
   end if;
   if (select count(*) from public.leads where source_hash=client_hash and created_at>=now()-interval '1 hour')>=8 then raise exception using errcode='PT429',message='Rate limit exceeded'; end if;
-  insert into public.leads (id,project_type,current_channel,product_count,payment_methods,delivery_method,branding_status,package,launch_timeline,contact_name,whatsapp,summary,transcript,utm_source,utm_medium,utm_campaign,referrer,source_hash)
-  values ((lead_record->>'id')::uuid,lead_record->>'project_type',lead_record->>'current_channel',lead_record->>'product_count',array(select jsonb_array_elements_text(lead_record->'payment_methods')),lead_record->>'delivery_method',lead_record->>'branding_status',lead_record->>'package',lead_record->>'launch_timeline',lead_record->>'contact_name',lead_record->>'whatsapp',lead_record->>'summary',lead_record->'transcript',lead_record->>'utm_source',lead_record->>'utm_medium',lead_record->>'utm_campaign',lead_record->>'referrer',client_hash)
+  insert into public.leads (id,market,currency_code,project_type,current_channel,product_count,payment_methods,delivery_method,branding_status,package,launch_timeline,contact_name,whatsapp,summary,transcript,utm_source,utm_medium,utm_campaign,referrer,source_hash)
+  values ((lead_record->>'id')::uuid,lead_record->>'market',lead_record->>'currency_code',lead_record->>'project_type',lead_record->>'current_channel',lead_record->>'product_count',array(select jsonb_array_elements_text(lead_record->'payment_methods')),lead_record->>'delivery_method',lead_record->>'branding_status',lead_record->>'package',lead_record->>'launch_timeline',lead_record->>'contact_name',lead_record->>'whatsapp',lead_record->>'summary',lead_record->'transcript',lead_record->>'utm_source',lead_record->>'utm_medium',lead_record->>'utm_campaign',lead_record->>'referrer',client_hash)
   returning id into result;
   return result;
 end;

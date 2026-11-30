@@ -1,3 +1,4 @@
+import {activeStoreMarket,marketPaymentMethods,type StoreMarketId} from "@/config/store-markets";
 import { parsePhoneNumberFromString } from "libphonenumber-js/min";
 
 export const fieldOrder = ["project_type", "current_channel", "product_count", "payment_methods", "delivery_method", "branding_status", "package", "launch_timeline"] as const;
@@ -6,7 +7,7 @@ export const allowedAnswers = {
   project_type: ["product_store", "restaurant", "services", "migration"],
   current_channel: ["instagram", "delivery_apps", "platform", "none"],
   product_count: ["lt_50", "50_300", "gt_300"],
-  payment_methods: ["knet", "apple_pay", "cod"],
+  payment_methods: ["cards", "apple_pay", "cod", "knet"],
   delivery_method: ["own_driver", "delivery_company", "pickup", "undecided"],
   branding_status: ["ready", "logo_only", "needs_branding"],
   package: ["launch", "identity", "custom", "help"],
@@ -32,6 +33,15 @@ export function sanitizeAnswers(value: unknown): StoreAnswers {
     } else if (typeof data[key] === "string" && (allowedAnswers[key] as readonly string[]).includes(data[key])) result[key] = data[key];
   }
   return result;
+}
+
+export function sanitizeMarketAnswers(value: unknown, market: StoreMarketId): StoreAnswers {
+ const result=sanitizeAnswers(value);
+ if(result.payment_methods){
+  result.payment_methods=result.payment_methods.filter(method=>(marketPaymentMethods(market) as readonly string[]).includes(method));
+  if(!result.payment_methods.length)delete result.payment_methods;
+ }
+ return result;
 }
 
 export const firstMissingField = (answers: StoreAnswers): StoreField | undefined => fieldOrder.find(key => key === "payment_methods" ? !answers.payment_methods?.length : !answers[key]);
@@ -72,7 +82,7 @@ export function publicMessage(input: string) {
     .replace(/(?:\+?\d[\s().-]*){7,}\d/g, "[رقم محجوب]").slice(0,1000);
 }
 
-export function extractLocalAnswers(message: string): StoreAnswers {
+export function extractLocalAnswers(message: string, market: StoreMarketId = activeStoreMarket.id): StoreAnswers {
   const v = asciiDigits(message).toLowerCase();
   const updates: StoreAnswers = {};
   if (/مطعم|مقهى|مقهي|كافيه|restaurant/.test(v)) updates.project_type = "restaurant";
@@ -89,10 +99,11 @@ export function extractLocalAnswers(message: string): StoreAnswers {
   if (/50 إلى 300|50 الى 300|50 و300/.test(v)) updates.product_count = "50_300";
   if (/أكثر من 300|اكثر من 300/.test(v)) updates.product_count = "gt_300";
   const methods: string[]=[];
-  if (/knet|كي نت|كينت|بطاقات/.test(v)) methods.push("knet");
+  if (/knet|كي نت|كينت/.test(v) && marketPaymentMethods(market).includes("knet")) methods.push("knet");
+  if (/بطاقات|فيزا|ماستركارد|visa|mastercard|cards/.test(v)) methods.push("cards");
   if (/apple pay|ابل باي|أبل باي/.test(v)) methods.push("apple_pay");
   if (/عند الاستلام|كاش|نقد/.test(v)) methods.push("cod");
-  if (/كل ما سبق/.test(v)) methods.push(...allowedAnswers.payment_methods);
+  if (/كل ما سبق/.test(v)) methods.push(...marketPaymentMethods(market));
   if (methods.length) updates.payment_methods=[...new Set(methods)];
   if (/لدي مندوب|عندي مندوب|مندوب خاص/.test(v)) updates.delivery_method="own_driver";
   else if (/شركة توصيل|شركه توصيل/.test(v)) updates.delivery_method="delivery_company";

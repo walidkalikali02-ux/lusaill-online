@@ -18,7 +18,7 @@ export async function GET(){
    <div style={{display:"flex",flexDirection:"column",gap:18}}>
     <ArabicLine words={["متجرك","بهويتك","ومبيعاتك","لك"]} size={68}/>
     <ArabicLine words={["بدون","عمولة","على","المبيعات"]} size={32} color={c.muted}/>
-    <ArabicLine words={["من",pricing.packages.launch.annualPrice.toLocaleString("en-US"),pricing.currency,"سنويًا"]} size={36} color={c.sand}/>
+    <ArabicLine words={["من",pricing.packages.launch.annualPrice.toLocaleString("en-US"),...pricing.currency.split(" "),"سنويًا"]} size={36} color={c.sand}/>
    </div>
    <div style={{display:"flex",justifyContent:"flex-end",fontSize:24,color:c.muted}}>www.lusaill.online/services/stores</div>
   </div>,
