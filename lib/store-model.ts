@@ -1,5 +1,4 @@
 import {activeStoreMarket,marketPaymentMethods,type StoreMarketId} from "@/config/store-markets";
-import { parsePhoneNumberFromString } from "libphonenumber-js/min";
 
 export const fieldOrder = ["project_type", "current_channel", "product_count", "payment_methods", "delivery_method", "branding_status", "package", "launch_timeline"] as const;
 export type StoreField = typeof fieldOrder[number];
@@ -49,23 +48,6 @@ export const completedFields = (answers: StoreAnswers, contact: StoreContact | n
 
 export function asciiDigits(input: string) {
   return input.replace(/[٠-٩]/g, ch => String(ch.charCodeAt(0) - 1632)).replace(/[۰-۹]/g, ch => String(ch.charCodeAt(0) - 1776));
-}
-
-export function normalizePhone(input: string): string | null {
-  const compact = asciiDigits(input).trim().replace(/[\s().-]/g, "").replace(/^00/, "+");
-  if (!/^\+[1-9]\d{7,14}$/.test(compact)) return null;
-  const phone = parsePhoneNumberFromString(compact);
-  return phone?.isValid() ? phone.number : null;
-}
-
-export function parseContact(input: string): StoreContact | null {
-  const normalized = asciiDigits(input);
-  const match = normalized.match(/(?:\+|00)[1-9][\d\s().-]{7,20}\d/);
-  if (!match) return null;
-  const whatsapp = normalizePhone(match[0]);
-  const name = normalized.replace(match[0], "").replace(/^[\s،,;:–-]+|[\s،,;:–-]+$/g, "").trim();
-  if (!whatsapp || name.length < 2 || name.length > 120 || /[<>\d@\r\n]/.test(name)) return null;
-  return { name, whatsapp };
 }
 
 export function redactSensitive(input: string) {

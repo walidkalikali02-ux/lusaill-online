@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { normalizePhone } from "./store-model";
+import { normalizePhone } from "./store-contact";
 import {defaultStoreMarket,marketPaymentMethods,storeMarketIds,storeMarkets} from "@/config/store-markets";
 
 import {storeMarketPrices} from "@/config/pricing";

@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState,type FormEvent} from "react";
 import {marketPaymentMethods,type StoreMarketId} from "@/config/store-markets";
 import type content from "@/content/landing.ar.json";
-import {allowedAnswers,answerLabel,completedFields,fieldOrder,firstMissingField,leadSummary,mergeUpdates,parseContact,redactSensitive,sanitizeMarketAnswers,type FieldCopy,type StoreAnswers,type StoreContact,type StoreField,type StoreMessage} from "@/lib/store-model";
+import {allowedAnswers,answerLabel,completedFields,fieldOrder,firstMissingField,leadSummary,mergeUpdates,redactSensitive,sanitizeMarketAnswers,type FieldCopy,type StoreAnswers,type StoreContact,type StoreField,type StoreMessage} from "@/lib/store-model";
 import {trackStore} from "@/lib/store-analytics";
 import {StoreIcon} from "./store-icon";
 import {Turnstile} from "./turnstile";
@@ -24,10 +24,12 @@ export function StoreChat({copy,siteKey,market}:{copy:ChatCopy;siteKey?:string;m
  const missing=firstMissingField(state.answers);const active=editing??missing??(!state.contact?"contact":null);const field=fields.find(f=>f.key===active);
  const reviewing=!active&&!state.receipt;const completed=completedFields(state.answers,state.contact);
  useEffect(()=>{
-  Promise.resolve().then(()=>{
-   try{const saved=JSON.parse(sessionStorage.getItem(sessionKey)??"null");if(saved){const answers=sanitizeMarketAnswers(saved.answers,market);const contact=saved.contact?parseContact(`${saved.contact.name}, ${saved.contact.whatsapp}`):null;const messages=Array.isArray(saved.messages)?saved.messages.filter((m:StoreMessage)=>["assistant","user"].includes(m.role)&&typeof m.text==="string"&&m.text.length<=1000).slice(-100):initial.messages;setState({answers,contact,messages:messages.length?messages:initial.messages,id:typeof saved.id==="string"?saved.id:"",receipt:typeof saved.receipt==="string"?saved.receipt:""});started.current=Object.keys(answers).length>0;}}
-   catch{/* A blocked or corrupt browser store never prevents a new conversation. */}setReady(true);
+  let disposed=false;
+  Promise.resolve().then(async()=>{
+   try{const saved=JSON.parse(sessionStorage.getItem(sessionKey)??"null");if(saved){const answers=sanitizeMarketAnswers(saved.answers,market);const contact=saved.contact?(await import("@/lib/store-contact")).parseContact(`${saved.contact.name}, ${saved.contact.whatsapp}`):null;if(disposed)return;const messages=Array.isArray(saved.messages)?saved.messages.filter((m:StoreMessage)=>["assistant","user"].includes(m.role)&&typeof m.text==="string"&&m.text.length<=1000).slice(-100):initial.messages;setState(current=>({answers:{...answers,...current.answers},contact,messages:messages.length?messages:initial.messages,id:typeof saved.id==="string"?saved.id:"",receipt:typeof saved.receipt==="string"?saved.receipt:""}));started.current=Object.keys(answers).length>0;}}
+   catch{/* A blocked or corrupt browser store never prevents a new conversation. */}if(!disposed)setReady(true);
   });
+  return()=>{disposed=true;};
  // The initial welcome is stable for this mounted, server-provided copy.
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[]);
@@ -57,7 +59,12 @@ export function StoreChat({copy,siteKey,market}:{copy:ChatCopy;siteKey?:string;m
  async function send(event:FormEvent){
   event.preventDefault();if(busy||flight.current||!draft.trim()||state.receipt)return;
   if(draft.trim().length>1000){setError(copy.lengthError);return;}
-  if(active==="contact"){const contact=parseContact(draft);if(!contact){setError(copy.contactError);return;}commit({},`${contact.name}، ${contact.whatsapp}`,contact);return;}
+  if(active==="contact"){
+   const controller=new AbortController();flight.current=controller;setBusy(true);
+   try{const {parseContact}=await import("@/lib/store-contact");if(flight.current!==controller)return;const contact=parseContact(draft);if(!contact){setError(copy.contactError);return;}commit({},`${contact.name}، ${contact.whatsapp}`,contact);}
+   catch{if(flight.current===controller)setError(copy.genericError);}finally{if(flight.current===controller){flight.current=null;setBusy(false);}}
+   return;
+  }
   const safe=redactSensitive(draft.trim());if(safe.redacted)setNotice(copy.redacted);else setNotice("");
   const controller=new AbortController();flight.current=controller;const timer=setTimeout(()=>controller.abort(),8000);setBusy(true);setError("");
   let updates:StoreAnswers={};let reply="";
