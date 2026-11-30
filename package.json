@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test:stores": "tsx --test tests/stores.test.ts",
+    "test:stores:server": "node --import tsx --import ./tests/register-server-test-loader.mjs --test tests/stores-server.test.ts",
     "seo:qa": "node scripts/seo-qa.mjs",
     "seo:audit": "node scripts/seo-audit.mjs",
     "seo:audit:test": "node scripts/test-seo-audit.mjs",

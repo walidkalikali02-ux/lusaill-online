@@ -26,7 +26,7 @@ export async function POST(request:Request){
   if(result.status===429)return fail(429,"وصلت إلى الحد المؤقت للطلبات. حاول لاحقًا.");
   if(result.status===409)return fail(409,"يوجد طلب مختلف بهذا المعرّف. ابدأ طلبًا جديدًا.");
   if(!result.ok)return fail(503,copy.chat.genericError);
-  const id=await result.json();if(typeof id!=="string")return fail(503,copy.chat.genericError);
+  const id=await result.json();if(id!==value.id)return fail(503,copy.chat.genericError);
   return Response.json({id},{status:201,headers:{"Cache-Control":"no-store"}});
  }catch{return fail(503,copy.chat.genericError);}
 }

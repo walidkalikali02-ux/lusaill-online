@@ -8,6 +8,24 @@ import {activeStoreMarket,enabledStoreMarkets,marketPaymentMethods,storeMarkets}
 import {storeMarketPrices} from "../config/pricing";
 import {getStoreCopy} from "../lib/store-copy";
 import {sanitizeMarketAnswers} from "../lib/store-model";
+import {createLeadDraft,hasLeadDraftChanges,reconcileLeadDraft} from "../lib/store-lead-workflow";
+
+test("admin polling adopts a newer saved follow-up when the editor is untouched",()=>{
+ const initial={updated_at:"2026-11-30T12:00:00Z",status:"new" as const,notes:""};
+ const latest={updated_at:"2026-11-30T12:01:00Z",status:"contacted" as const,notes:"تم التواصل"};
+ const result=reconcileLeadDraft(createLeadDraft(initial),latest);
+ assert.equal(result.saved.updated_at,latest.updated_at);assert.equal(result.status,"contacted");assert.equal(result.notes,latest.notes);assert.equal(hasLeadDraftChanges(result),false);
+});
+test("admin polling preserves unsaved notes and their original concurrency version",()=>{
+ const draft={...createLeadDraft({updated_at:"2026-11-30T12:00:00Z",status:"new",notes:""}),notes:"ملاحظة لم تُحفظ"};
+ const result=reconcileLeadDraft(draft,{updated_at:"2026-11-30T12:01:00Z",status:"quoted",notes:"متابعة من موظف آخر"});
+ assert.equal(result,draft);assert.equal(result.notes,"ملاحظة لم تُحفظ");assert.equal(result.saved.updated_at,"2026-11-30T12:00:00Z");assert.equal(hasLeadDraftChanges(result),true);
+});
+test("an acknowledged save establishes the next concurrency version and clears dirty state",()=>{
+ const saved=createLeadDraft({updated_at:"2026-11-30T12:02:00Z",status:"quoted",notes:"أُرسل العرض"});
+ assert.equal(hasLeadDraftChanges(saved),false);assert.equal(saved.saved.updated_at,"2026-11-30T12:02:00Z");
+ assert.equal(reconcileLeadDraft(saved,saved.saved),saved);
+});
 
 test("Qatar is the only launched market and future markets do not inherit Qatar prices",()=>{
  assert.equal(activeStoreMarket.id,"qa");assert.deepEqual(enabledStoreMarkets(),["qa"]);
