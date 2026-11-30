@@ -5,7 +5,7 @@ import type {ReactNode} from "react";
 
 const SiteContentFrame=dynamic(()=>import("./site-content-frame"));
 export function SiteFrame({children,footer}:{children:ReactNode;footer:ReactNode}){
- const pathname=usePathname();
+ const pathname=usePathname()??"/";
  // The independent stores page does not download the encyclopedia/project chrome.
  return pathname==="/services/stores"?<>{children}</>:<SiteContentFrame pathname={pathname} footer={footer}>{children}</SiteContentFrame>;
 }
