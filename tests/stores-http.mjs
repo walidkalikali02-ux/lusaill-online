@@ -5,7 +5,8 @@ assert(["127.0.0.1","localhost"].includes(new URL(origin).hostname),"Local test 
 const post=(path,body,source=origin)=>fetch(origin+path,{method:"POST",headers:{origin:source,"Content-Type":"application/json"},body:JSON.stringify(body)});
 const page=await fetch(origin+"/services/stores");assert.equal(page.status,200);
 const html=await page.text();assert.match(html,/للمشاريع في قطر/);assert.match(html,/ريال قطري/);assert.match(html,/\+97455123456/);
-assert.doesNotMatch(html,/KNET|MyFatoorah|للمشاريع في الكويت|\{\{\w+\}\}/);
+const markup=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"");
+assert.doesNotMatch(markup,/KNET|MyFatoorah|للمشاريع في الكويت|\{\{\w+\}\}/);assert.match(markup,/hrefLang="ar-QA"/);assert.match(markup,/property="og:locale" content="ar_QA"/);
 const schemas=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].flatMap(match=>{const data=JSON.parse(match[1]);return data["@graph"]??[data];});
 assert.deepEqual(schemas.find(schema=>schema["@type"]==="Service").areaServed,["QA"]);
 assert.equal((await post("/api/chat",{message:"test",answers:{}},"https://evil.test")).status,403);

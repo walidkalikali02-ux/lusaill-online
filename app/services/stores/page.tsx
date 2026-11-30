@@ -8,11 +8,12 @@ import { SavingsCalculator } from "./savings-calculator";
 import { LandingInteractions } from "./landing-interactions";
 import s from "./stores.module.css";
 import {pageAlternates} from "@/lib/page-alternates";
+const alternates=pageAlternates("/services/stores");
 
 export const metadata: Metadata = {
  title: { absolute: text(copy.meta_title) }, description: text(copy.meta_description),
- alternates: pageAlternates("/services/stores"),
- openGraph: { title: text(copy.meta_title), description: text(copy.meta_description), url: "/services/stores", type: "website", images: [{ url: "/services/stores/opengraph-image", width: 1200, height: 630 }] },
+ alternates: {...alternates,languages:{[activeStoreMarket.locale]:alternates.canonical,"x-default":alternates.canonical}},
+ openGraph: { locale:activeStoreMarket.locale.replace("-","_"),title: text(copy.meta_title), description: text(copy.meta_description), url: "/services/stores", type: "website", images: [{ url: "/services/stores/opengraph-image", width: 1200, height: 630 }] },
  twitter: { card: "summary_large_image", title: text(copy.meta_title), description: text(copy.meta_description), images: ["/services/stores/opengraph-image"] },
 };
 

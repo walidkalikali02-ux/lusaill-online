@@ -41,9 +41,19 @@ Browser verified: chips through all nine answers; multi-select payment confirmat
 
 Live DOM width checks: 360, 768, 1280, 1440. No page-level horizontal overflow; table internals may scroll. Chat has a labeled input and polite log, real buttons with pressed state, visible keyboard focus, reduced-motion-aware scrolling and a clear disabled submission state while configuration is missing.
 
+## Qatar market update — 30 November 2026
+
+The user's latest instruction makes Qatar the launch market. Country copy, currency labels and payment choices intentionally supersede the Kuwait-specific text in the original HTML. Typography, colors, section order and landing CSS are unchanged. The service metadata now uses ar-QA/ar_QA and only QA in areaServed; future markets are configuration entries, not public launch promises.
+
+Fresh browser checks on the Qatar version passed all nine conversation steps, the +974 contact example and summary, payment multi-selection, draft recovery after refresh and restart. “All” selects Visa/Mastercard, Apple Pay and cash on delivery, with no KNET. Submission remains visibly unavailable while Turnstile is unconfigured. The calculator produced 7,200 QAR commission / 4,200 QAR saving for 3,000 monthly sales at 20%, then returned to 15,000 / 12,000 QAR at 5,000 and 25%. No console warnings/errors were captured in these states.
+
+Fresh [Qatar mobile evidence](docs/stores-evidence/qatar-mobile.jpg) shows the 360px viewport at scrollY=0. DOM geometry checks at 360/768/1280/1440 again found no page-level horizontal overflow. The viewport-override desktop capture still clips the right edge in this browser, so it is excluded as pixel-comparison evidence; the matched baseline comparisons above remain the layout reference. Current country-specific wrapping and controls were also inspected in the live page.
+
+13 logic tests, local HTTP checks and isolated PostgreSQL checks cover country defaults, currency precision, rejected future markets, rejected Qatar/KNET answers and mismatched market/currency records. These do not claim the hosted database has been activated. The Vercel preview build for 261ac820778d6d96eb15701e6398a202b2090649 reached READY on the approved project and returned the Qatar page successfully; the subsequent metadata/QA commit must also pass its preview build.
+
 ## Remaining release checks
 
-Real Turnstile, OpenRouter calls, hosted persistence, admin data/edits and one-minute queue arrival require the real environment. SQL authorization was tested separately in isolated PostgreSQL. Initial JS measures 181,975 gzip bytes and exceeds the specified 120 KB budget; Lighthouse targets and GA4/Meta/Snap debug delivery remain unverified. These are release gates, not claims of completed production acceptance.
+Real Turnstile, OpenRouter calls, hosted persistence, admin data/edits and one-minute queue arrival require the real environment. SQL authorization was tested separately in isolated PostgreSQL. The pre-market-update initial JS measured 181,975 gzip bytes and exceeded the specified 120 KB budget; that is not a fresh Qatar-build measurement. Lighthouse targets and GA4/Meta/Snap debug delivery remain unverified. These are release gates, not claims of completed production acceptance.
 
 ## Implementation checklist
 
