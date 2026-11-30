@@ -5,8 +5,7 @@ import "./globals.css";
 import "./editorial.css";
 import "./identity.css";
 import "./company.css";
-import { SiteAnalytics } from "@/components/site-analytics";
-import { GoogleAnalytics } from "@/components/google-analytics";
+import { ThirdPartyScripts } from "@/components/third-party-scripts";
 import { SiteFrame } from "@/components/site-frame";
 import { SiteFooter } from "@/components/site-footer";
 import { absoluteUrl, siteConfig, siteSocialImage } from "@/lib/site-config";
@@ -88,17 +87,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
         `}</Script>
-        <Script
-          id="gtm-container"
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-NRKFXNZ9"
-          strategy="afterInteractive"
-        />
       </head>
       <body>
         <a className="skip-link" href="#main-content">انتقل إلى المحتوى</a>
         <SiteFrame footer={<SiteFooter />}>{children}</SiteFrame>
-        <SiteAnalytics />
-        {measurementId && /^G-[A-Z0-9]+$/.test(measurementId) && <GoogleAnalytics measurementId={measurementId} />}
+        <ThirdPartyScripts measurementId={measurementId} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
       </body>
     </html>

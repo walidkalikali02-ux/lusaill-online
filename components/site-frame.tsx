@@ -8,6 +8,7 @@ import { SiteIcon } from "./site-icon";
 import { LusailMark } from "./lusail-mark";
 export function SiteFrame({ children, footer }: { children: ReactNode; footer: ReactNode }) {
  const pathname = usePathname();
+ if (pathname === "/services/stores") return <>{children}</>;
  const coursePlan = pathname.startsWith("/courses/6g-networks") ? "/courses/6g-networks#course-plan" : pathname.startsWith("/courses/3d-figures-volumes") ? "/courses/3d-figures-volumes#course-plan" : pathname.startsWith("/courses/5g") ? "/courses/5g#course-plan" : pathname.startsWith("/courses/learn-driving") ? "/courses/learn-driving#course-plan" : "/courses#available-courses";
  const isAcademy = pathname === "/courses" || pathname.startsWith("/courses/");
  const project = getProject(pathname);

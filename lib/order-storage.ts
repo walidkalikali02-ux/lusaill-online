@@ -8,7 +8,7 @@ export function supabaseRequest(path: string, init: RequestInit = {}, token?: st
   headers.set("apikey", key);
   if (token) headers.set("Authorization", "Bearer " + token);
   if (init.body) headers.set("Content-Type", "application/json");
-  return fetch(base.replace(/\/$/, "") + path, { ...init, headers, cache: "no-store", signal: AbortSignal.timeout(10000) });
+  return fetch(base.replace(/\/$/, "") + path, { ...init, headers, cache: "no-store", signal: init.signal ?? AbortSignal.timeout(10000) });
 }
 
 export async function isOrderAdmin(token: string) {

@@ -1,0 +1,25 @@
+// Run against an unconfigured local production build. Never sends a real lead.
+import assert from "node:assert/strict";
+const origin=process.argv[2]??"http://127.0.0.1:4175";
+assert(["127.0.0.1","localhost"].includes(new URL(origin).hostname),"Local test only");
+const post=(path,body,source=origin)=>fetch(origin+path,{method:"POST",headers:{origin:source,"Content-Type":"application/json"},body:JSON.stringify(body)});
+assert.equal((await post("/api/chat",{message:"test",answers:{}},"https://evil.test")).status,403);
+assert.equal((await post("/api/chat",{message:"x".repeat(1001),answers:{}})).status,422);
+assert.equal((await post("/api/chat",{message:"test",answers:{package:"invented"}})).status,422);
+let response=await post("/api/chat",{message:"عندي مطعم وأبيع عبر إنستجرام وعندي شعار فقط",answers:{package:"launch"}});
+assert.equal(response.status,200);assert.match(response.headers.get("content-type"),/text\/event-stream/);
+const event=(await response.text()).split("\n\n").find(v=>v.startsWith("event: result"));
+const result=JSON.parse(event.split("data: ")[1]);
+assert.deepEqual(result.updates,{project_type:"restaurant",current_channel:"instagram",branding_status:"logo_only"});
+assert.equal(result.next_field,"product_count");
+response=await post("/api/chat",{message:"السعر؟",answers:{}});
+assert.match(await response.text(),/3,000 ريال/);
+response=await post("/api/leads",{});assert.equal(response.status,422);
+response=await post("/api/leads",{},"https://evil.test");assert.equal(response.status,403);
+const lead={id:crypto.randomUUID(),answers:{project_type:"restaurant",current_channel:"instagram",product_count:"lt_50",payment_methods:["knet"],delivery_method:"delivery_company",branding_status:"ready",package:"launch",launch_timeline:"2_weeks"},contact:{name:"طلب اختبار",whatsapp:"+96590000000"},transcript:[],turnstileToken:"not-a-real-token",consent:true,website:""};
+response=await post("/api/leads",lead);assert.equal(response.status,503);assert.match(response.headers.get("cache-control"),/no-store/);
+response=await fetch(origin+"/api/admin/service-orders?kind=stores");assert.equal(response.status,401);
+response=await fetch(origin+"/api/admin/service-orders",{method:"PATCH",headers:{origin,"Content-Type":"application/json"},body:JSON.stringify({kind:"stores"})});assert.equal(response.status,401);
+response=await fetch(origin+"/api/cron/store-leads");assert.equal(response.status,401);
+response=await fetch(origin+"/stores",{redirect:"manual"});assert.equal(response.status,308);assert.match(response.headers.get("location"),/\/services\/stores$/);
+console.log("PASS: SSE extraction and pricing; origin/schema/length validation; lead outage; admin and cron authorization; redirect.");
