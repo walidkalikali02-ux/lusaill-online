@@ -2,16 +2,20 @@
 
 Routes: `/services/stores`, `/stores` (308), `/admin/leads`.
 
+Current acceptance evidence and unresolved publication gates: [stores-release-check.md](stores-release-check.md). The hosted request-to-admin story remains blocked until that report's acceptance steps pass.
+
 The approved HTML supplies the appearance; the supplied requirements supply behavior. The user's later clarification replaces email/Telegram notification with requests in the existing admin system. No customer payments or accounts are introduced.
 
 ## Data and configuration
 
 - `config/pricing.ts` is the source for launch price, renewal, split, delivery days, calculator and assistant facts.
 - `content/landing.ar.json` holds landing copy and fixed questions. Unspecified add-on prices say “سعر حسب العرض”; support hours and extra-hour rates are set in the service contract. No invented amounts or testimonials.
-- Chips work locally. Only free text calls the server. The server accepts enum updates, computes the next missing field and supplies fixed pricing replies. Invalid/late model output falls back to fixed questions.
+- Chips work locally. Free text also extracts explicit enum answers locally before calling the server, so a service outage does not discard those details. The server accepts enum updates, computes the next missing field and supplies fixed pricing replies. Its 6.5-second extraction budget includes durable quota latency, leaving margin for the eight-second browser fallback. Invalid/late model output falls back to fixed questions.
 - The browser stores the current draft in sessionStorage. No chat persistence on the server before submission. Submitted transcripts redact password/card patterns; model input also strips contact details and links.
+- Full international contact validation is loaded only when needed in the browser, including recovery of a saved contact. Server validation uses the same rules on every submitted request.
 - `/api/leads` validates origin, bounded JSON, enums, real international phone number, consent and Turnstile before the secret-authenticated intake RPC. Success appears only after a database receipt. Idempotency prevents duplicate submissions.
 - Admin uses the existing `cms_admins` authorization and existing HttpOnly cookie route. Filters, status, notes, full transcript and copyable work brief are implemented. Visible lists refresh every 30 seconds. Updates use a version guard; restore the last saved version after a concurrent edit.
+- Authorization outages return an unavailable error rather than clearing the session as a non-admin. Polling cannot replace a newer list response; clean follow-up editors adopt saved updates while unsaved notes are preserved. Failed transcript loads have a retry state.
 - A protected daily cron purges store requests after 12 months. No service-role key is required.
 
 ## Hosting
@@ -32,12 +36,12 @@ Before production:
 2. Configure Turnstile and preview environment scopes; redeploy the preview. Do not retrieve or publish secrets.
 3. Submit a clearly labeled test request with user-authorized test contact details. Verify the real receipt, one stored row, every field, transcript and source, admin visibility within one minute, notes/status update and non-admin denial. Do not silently delete hosted test data.
 4. Check the actual OpenRouter extraction path, timeout fallback and Turnstile rejection. Confirm analytics in GA4 DebugView and configured Meta/Snap test tools; event hooks alone do not validate advertising tags.
-5. Measure mobile Lighthouse/Core Web Vitals on the deployed preview. Lighthouse/Core Web Vitals have not been certified. The pre-market-update build measured 181,975 gzip bytes of initial JavaScript across nine script chunks, exceeding the 120 KB target; the shared Next/React/runtime chunks alone totaled 129,826 gzip bytes. This is not a fresh measurement of the Qatar build. Budget compliance is an open release gate, requiring optimization or an explicitly revised architecture/budget.
+5. Measure mobile Lighthouse/Core Web Vitals on the deployed preview. Lighthouse/Core Web Vitals have not been certified. The latest Qatar code measured 151,541 gzip bytes of initial modern-browser JavaScript, down from 183,030 in the preceding Qatar build, and still exceeds the 120,000-byte target. Including compatibility-only scripts gives 191,168 bytes; RSC HTML data is a separate metric. Budget compliance is an open release gate. See the current release report for the exact commit and method.
 6. Confirm contract-dependent prices/support hours, then merge and deploy only to the verified project. Keep production unchanged until the acceptance gates pass.
 
 ## Validation commands
 
-`npm run test:stores`, `npm run lint`, `npm run seo:qa`, `npm run build`, `node tests/stores-http.mjs http://127.0.0.1:4175`, `node scripts/check-site.mjs http://127.0.0.1:4175 --skip-external-images`.
+`npm run test:stores`, `npm run test:stores:server`, `npm run lint`, `npm run seo:qa`, `npm run build`, `node tests/stores-http.mjs http://127.0.0.1:4176`, `node scripts/check-site.mjs <built-origin> --skip-external-images`, `node scripts/check-stores-js.mjs <built-origin>`.
 
 The HTTP test is local-only and expects missing integration credentials; it never creates a real lead. A separate isolated PostgreSQL fixture validated migration syntax, anonymous access denial, invalid secret denial, idempotency, quota, admin RLS/column grants and retention. It does not replace hosted Supabase/PostgREST testing.
 

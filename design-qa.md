@@ -49,11 +49,17 @@ Fresh browser checks on the Qatar version passed all nine conversation steps, th
 
 Fresh [Qatar mobile evidence](docs/stores-evidence/qatar-mobile.jpg) shows the 360px viewport at scrollY=0. DOM geometry checks at 360/768/1280/1440 again found no page-level horizontal overflow. The viewport-override desktop capture still clips the right edge in this browser, so it is excluded as pixel-comparison evidence; the matched baseline comparisons above remain the layout reference. Current country-specific wrapping and controls were also inspected in the live page.
 
-13 logic tests, local HTTP checks and isolated PostgreSQL checks cover country defaults, currency precision, rejected future markets, rejected Qatar/KNET answers and mismatched market/currency records. These do not claim the hosted database has been activated. The Vercel preview build for 261ac820778d6d96eb15701e6398a202b2090649 reached READY on the approved project and returned the Qatar page successfully; the subsequent metadata/QA commit must also pass its preview build.
+16 logic tests, 8 server-boundary tests, local HTTP checks and isolated PostgreSQL checks cover country defaults, currency precision, rejected future markets, rejected Qatar/KNET answers, follow-up editing and mismatched market/currency records. These do not claim the hosted database has been activated. The Vercel code build for d641ba1386403d95adbd75aa1cc257c28ab6b60e reached READY on the approved project and returned the Qatar page successfully.
+
+## Follow-up reliability and loading checks
+
+Landing CSS, copy, markup and source assets are unchanged by the follow-up reliability work. Existing matched visual comparisons remain the appearance evidence. The local browser again completed chips through all nine answers, rejected an invalid number, accepted the Qatar example, reviewed the request, restored it after reload and restarted. International phone validation now loads on demand; no console warnings/errors were captured during these states. A full description also populated all eight project fields with the service delayed, using the deterministic local fallback. The hosted browser was blocked by its client; these interactive checks are local, while authenticated HTTP checks cover the actual Vercel build.
+
+Admin follow-up now preserves unsaved notes during polling, adopts incoming saved data when the editor is clean, ignores stale list responses and offers transcript retries. Server tests cover authorization outages, version conflicts, challenge rejection and receipt identity. See [stores-release-check.md](docs/stores-release-check.md) for the separate, still-blocked request-to-admin release acceptance.
 
 ## Remaining release checks
 
-Real Turnstile, OpenRouter calls, hosted persistence, admin data/edits and one-minute queue arrival require the real environment. SQL authorization was tested separately in isolated PostgreSQL. The pre-market-update initial JS measured 181,975 gzip bytes and exceeded the specified 120 KB budget; that is not a fresh Qatar-build measurement. Lighthouse targets and GA4/Meta/Snap debug delivery remain unverified. These are release gates, not claims of completed production acceptance.
+Real Turnstile, OpenRouter calls, hosted persistence, admin data/edits and one-minute queue arrival require the real environment. SQL authorization was tested separately in isolated PostgreSQL. The current initial modern-browser JavaScript measures 151,541 gzip bytes, down from 183,030 in the preceding Qatar build, and still exceeds the specified 120,000-byte budget. Lighthouse targets and GA4/Meta/Snap debug delivery remain unverified. These are release gates, not claims of completed production acceptance.
 
 ## Implementation checklist
 
