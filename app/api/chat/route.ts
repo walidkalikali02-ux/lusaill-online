@@ -1,8 +1,9 @@
+import {extractLocalAnswers} from "@/lib/store-text";
 import {getMarketPricing,pricingFacts,formatMoney} from "@/config/pricing";
 import {getStoreCopy} from "@/lib/store-copy";
 import {marketPaymentMethods,type StoreMarketId} from "@/config/store-markets";
 const copy=getStoreCopy();
-import {allowedAnswers,extractLocalAnswers,firstMissingField,mergeUpdates,publicMessage,sanitizeAnswers,sanitizeMarketAnswers,type StoreAnswers} from "@/lib/store-model";
+import {allowedAnswers,firstMissingField,mergeUpdates,publicMessage,sanitizeAnswers,sanitizeMarketAnswers,type StoreAnswers} from "@/lib/store-model";
 import {chatSchema,modelOutputSchema} from "@/lib/store-validation";
 import {allowStoreChat,readJsonBody,sameOrigin} from "@/lib/store-server";
 

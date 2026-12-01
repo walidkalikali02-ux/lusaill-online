@@ -1,12 +1,13 @@
 "use client";
-import {useEffect,useRef,useState,type FormEvent} from "react";
+import {lazy,Suspense,useEffect,useRef,useState,type FormEvent} from "react";
 import {marketPaymentMethods,type StoreMarketId} from "@/config/store-markets";
 import type content from "@/content/landing.ar.json";
-import {allowedAnswers,answerLabel,completedFields,extractLocalAnswers,fieldOrder,firstMissingField,leadSummary,mergeUpdates,redactSensitive,sanitizeMarketAnswers,type FieldCopy,type StoreAnswers,type StoreContact,type StoreField,type StoreMessage} from "@/lib/store-model";
+import {allowedAnswers,answerLabel,completedFields,fieldOrder,firstMissingField,leadSummary,mergeUpdates,redactSensitive,sanitizeMarketAnswers,type FieldCopy,type StoreAnswers,type StoreContact,type StoreField,type StoreMessage} from "@/lib/store-model";
 import {trackStore} from "@/lib/store-analytics";
 import {StoreIcon} from "./store-icon";
-import {Turnstile} from "./turnstile";
 import s from "./interactive.module.css";
+
+const Turnstile=lazy(()=>import("./turnstile").then(module=>({default:module.Turnstile})));
 
 type ChatCopy=typeof content.chat;
 type Session={answers:StoreAnswers;contact:StoreContact|null;messages:StoreMessage[];id:string;receipt:string};
@@ -67,8 +68,11 @@ export function StoreChat({copy,siteKey,market}:{copy:ChatCopy;siteKey?:string;m
   }
   const safe=redactSensitive(draft.trim());if(safe.redacted)setNotice(copy.redacted);else setNotice("");
   const controller=new AbortController();flight.current=controller;const timer=setTimeout(()=>controller.abort(),8000);setBusy(true);setError("");
-  let updates:StoreAnswers=extractLocalAnswers(safe.text,market);let reply="";
+  let updates:StoreAnswers={};let reply="";
   try{
+   const {extractLocalAnswers}=await import("@/lib/store-text");
+   if(controller.signal.aborted)throw new Error("timeout");
+   updates=extractLocalAnswers(safe.text,market);
    const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({market,message:safe.text,answers:state.answers,...(editing&&editing!=="contact"?{edit:editing}:{})}),signal:controller.signal});
    if(!response.ok||!response.body)throw new Error("unavailable");
    const reader=response.body.getReader();const decoder=new TextDecoder();let buffer="";
@@ -97,7 +101,7 @@ export function StoreChat({copy,siteKey,market}:{copy:ChatCopy;siteKey?:string;m
    {active==="payment_methods"&&<div className={s.multiSelect}><small>{copy.multi}</small><button className={s.primary} type="button" disabled={!methods.length||busy} onClick={()=>commit({payment_methods:methods},answerLabel(field!,methods))}>{copy.next}</button></div>}
    <form onSubmit={send} className={s.messageForm}><label className={s.srOnly} htmlFor="store-message">{active==="contact"?copy.contactLabel:copy.messageLabel}</label><input id="store-message" ref={input} value={draft} onChange={event=>setDraft(event.target.value)} placeholder={active==="contact"?copy.contactPlaceholder:copy.placeholder} maxLength={1000} disabled={busy} autoComplete="off" aria-invalid={!!error} aria-describedby="store-chat-notice"/><button type="submit" className={s.send} aria-label={copy.send} disabled={busy||!draft.trim()}><StoreIcon name="send"/></button></form>
   </div>}
-  {reviewing&&<div className={s.review}><h3 ref={reviewHeading} tabIndex={-1}>{copy.review}</h3><p>{copy.reviewHint}</p><dl>{fields.map(item=><div key={item.key}><dt>{item.label}</dt><dd><button type="button" onClick={()=>edit(item.key)} aria-label={`${copy.edit} ${item.label}`}>{answerLabel(item,state.answers[item.key])}</button></dd></div>)}<div><dt>{copy.contactLabel}</dt><dd><button type="button" onClick={()=>edit("contact")} aria-label={`${copy.edit} ${copy.contactLabel}`}>{state.contact?.name} <bdi>{state.contact?.whatsapp}</bdi></button></dd></div></dl><label className={s.consent}><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/>{copy.consent}</label>{siteKey?<Turnstile key={captchaVersion} siteKey={siteKey} onToken={setToken}/>:<p role="status">{copy.captchaUnavailable}</p>}<button type="button" className={s.primary} disabled={busy||!consent||!token} onClick={submit}>{busy?copy.submitting:copy.submit}</button></div>}
+  {reviewing&&<div className={s.review}><h3 ref={reviewHeading} tabIndex={-1}>{copy.review}</h3><p>{copy.reviewHint}</p><dl>{fields.map(item=><div key={item.key}><dt>{item.label}</dt><dd><button type="button" onClick={()=>edit(item.key)} aria-label={`${copy.edit} ${item.label}`}>{answerLabel(item,state.answers[item.key])}</button></dd></div>)}<div><dt>{copy.contactLabel}</dt><dd><button type="button" onClick={()=>edit("contact")} aria-label={`${copy.edit} ${copy.contactLabel}`}>{state.contact?.name} <bdi>{state.contact?.whatsapp}</bdi></button></dd></div></dl><label className={s.consent}><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/>{copy.consent}</label>{siteKey?<Suspense fallback={null}><Turnstile key={captchaVersion} siteKey={siteKey} onToken={setToken}/></Suspense>:<p role="status">{copy.captchaUnavailable}</p>}<button type="button" className={s.primary} disabled={busy||!consent||!token} onClick={submit}>{busy?copy.submitting:copy.submit}</button></div>}
   {state.receipt&&<div className={s.success} role="status"><h3>{copy.success}</h3><p>{copy.successBody}</p><p>{copy.receipt}: <bdi>{state.receipt}</bdi></p><button type="button" onClick={restart}>{copy.newRequest}</button></div>}
   <div id="store-chat-notice">{error&&<p className={s.error} role="alert">{error}</p>}{notice&&<p className={s.notice} role="status">{notice}</p>}</div>
   <p className={s.privacy}>{copy.privacy} <a href="/privacy">{copy.privacyLink}</a></p>
