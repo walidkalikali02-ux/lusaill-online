@@ -20,5 +20,5 @@ const rows=await Promise.all(paths.map(async url=>{
  return {path:new URL(url).pathname,legacyOnly:legacy.has(url),bytes:bytes.length,gzipBytes:gzipSync(bytes).length};
 }));
 const gzipBytes=rows.filter(row=>!row.legacyOnly).reduce((sum,row)=>sum+row.gzipBytes,0),allScriptGzipBytes=rows.reduce((sum,row)=>sum+row.gzipBytes,0),budgetBytes=120000;
-console.log(JSON.stringify({page:new URL("/services/stores",origin).href,method:"Unique initial external scripts for modern browsers; gzip level 6; nomodule compatibility scripts listed separately; RSC HTML data excluded",gzipBytes,allScriptGzipBytes,budgetBytes,passed:gzipBytes<=budgetBytes,rows},null,2));
-if(gzipBytes>budgetBytes)process.exitCode=1;
+console.log(JSON.stringify({page:new URL("/services/stores",origin).href,method:"Unique initial external scripts for modern browsers; gzip level 6; nomodule compatibility scripts listed separately; HTML-embedded page data excluded",gzipBytes,allScriptGzipBytes,budgetBytes,passed:gzipBytes<budgetBytes,rows},null,2));
+if(gzipBytes>=budgetBytes)process.exitCode=1;

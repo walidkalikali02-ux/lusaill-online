@@ -2,6 +2,8 @@
 
 Routes: `/services/stores`, `/stores` (308), `/admin/leads`.
 
+The stores landing is a statically generated Pages Router route in `pages/services/stores.tsx`. It reuses the approved markup and widgets in `app/services/stores/store-landing.tsx`; its font, global styles, RTL document and SEO are supplied by the Pages entry points. All other pages, admin screens and APIs retain the App Router. Landing copy and pricing tokens resolve at build time. Free-text extraction, full phone validation, the challenge widget and analytics load only when needed; chips and the calculator remain available immediately.
+
 Current acceptance evidence and unresolved publication gates: [stores-release-check.md](stores-release-check.md). The hosted request-to-admin story remains blocked until that report's acceptance steps pass.
 
 The approved HTML supplies the appearance; the supplied requirements supply behavior. The user's later clarification replaces email/Telegram notification with requests in the existing admin system. No customer payments or accounts are introduced.
@@ -36,7 +38,7 @@ Before production:
 2. Configure Turnstile and preview environment scopes; redeploy the preview. Do not retrieve or publish secrets.
 3. Submit a clearly labeled test request with user-authorized test contact details. Verify the real receipt, one stored row, every field, transcript and source, admin visibility within one minute, notes/status update and non-admin denial. Do not silently delete hosted test data.
 4. Check the actual OpenRouter extraction path, timeout fallback and Turnstile rejection. Confirm analytics in GA4 DebugView and configured Meta/Snap test tools; event hooks alone do not validate advertising tags.
-5. Measure mobile Lighthouse/Core Web Vitals on the deployed preview. Lighthouse/Core Web Vitals have not been certified. The latest Qatar code measured 151,541 gzip bytes of initial modern-browser JavaScript, down from 183,030 in the preceding Qatar build, and still exceeds the 120,000-byte target. Including compatibility-only scripts gives 191,168 bytes; RSC HTML data is a separate metric. Budget compliance is an open release gate. See the current release report for the exact commit and method.
+5. Measure mobile Lighthouse/Core Web Vitals on the deployed preview; these have not been certified. The initial modern-browser JavaScript budget now passes: 119,274 gzip bytes against a strict 120,000-byte limit, down from 151,541 before this performance pass (21.3%). Including compatibility-only nomodule scripts gives 158,901 bytes; HTML-embedded page data is a separate metric. See the release report and per-file evidence for the tested commit and method.
 6. Confirm contract-dependent prices/support hours, then merge and deploy only to the verified project. Keep production unchanged until the acceptance gates pass.
 
 ## Validation commands

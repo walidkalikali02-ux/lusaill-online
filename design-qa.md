@@ -59,7 +59,11 @@ Admin follow-up now preserves unsaved notes during polling, adopts incoming save
 
 ## Remaining release checks
 
-Real Turnstile, OpenRouter calls, hosted persistence, admin data/edits and one-minute queue arrival require the real environment. SQL authorization was tested separately in isolated PostgreSQL. The current initial modern-browser JavaScript measures 151,541 gzip bytes, down from 183,030 in the preceding Qatar build, and still exceeds the specified 120,000-byte budget. Lighthouse targets and GA4/Meta/Snap debug delivery remain unverified. These are release gates, not claims of completed production acceptance.
+Real Turnstile, OpenRouter calls, hosted persistence, admin data/edits and one-minute queue arrival require the real environment. SQL authorization was tested separately in isolated PostgreSQL. The initial modern-browser JavaScript budget now passes at 119,274 gzip bytes, down from 151,541 before the performance pass. Lighthouse targets and GA4/Meta/Snap debug delivery remain unverified. These are release gates, not claims of completed production acceptance.
+
+## Performance follow-up — 1 December 2026
+
+The standalone stores route now uses Next.js static Pages rendering while retaining the same markup, CSS and IBM Plex Sans Arabic font. Fresh local desktop/mobile inspection found no new layout changes or page-level horizontal overflow (390px viewport). The browser filled all eight project fields from one message after loading the text parser, accepted the Qatar contact example, restored the review after reload and restarted. The calculator returned 36,000 QAR commission and 33,000 QAR saving for monthly sales of 10,000 at 30%. No console errors/warnings were captured in these states. [Desktop](docs/stores-evidence/performance-desktop.jpg) and [mobile](docs/stores-evidence/performance-mobile.jpg) captures are local development evidence; the matched source comparisons remain the fidelity baseline.
 
 ## Implementation checklist
 

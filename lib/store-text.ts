@@ -39,4 +39,3 @@ export function extractLocalAnswers(message: string, market: StoreMarketId = act
   else if (/ما زلت أخطط|مازلت اخطط/.test(v)) updates.launch_timeline="planning";
   return updates;
 }
-
