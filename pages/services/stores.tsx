@@ -13,13 +13,14 @@ type Props={copy:ReturnType<typeof getStoreCopy>;siteKey:string|null;measurement
 // App Router runtime alongside its small, self-contained interactive widgets.
 // API routes, the admin dashboard and all other pages keep the App Router.
 export const getStaticProps:GetStaticProps<Props>=async()=>({props:{
- copy:getStoreCopy(),siteKey:process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY??null,
+ copy:JSON.parse(JSON.stringify(getStoreCopy()),(_key,value)=>typeof value==="string"?text(value):value),
+ siteKey:process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY??null,
  measurementId:process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID??null,
 }});
 
 export default function StoresPage({copy,siteKey,measurementId}:InferGetStaticPropsType<typeof getStaticProps>){
  const canonical=absoluteUrl("/services/stores"),image=absoluteUrl("/services/stores/opengraph-image");
- const title=text(copy.meta_title),description=text(copy.meta_description);
+ const title=copy.meta_title,description=copy.meta_description;
  const organization={"@context":"https://schema.org","@type":"Organization","@id":`${siteConfig.url}/#organization`,name:siteConfig.name,url:siteConfig.url,logo:{"@type":"ImageObject",url:absoluteUrl("/icon.svg"),width:64,height:64},description:siteConfig.description};
  return <><Head>
   <title>{title}</title>
