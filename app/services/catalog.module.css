@@ -1,3 +1,4 @@
+.frame { font-family: var(--font-arabic-body), Tahoma, sans-serif; }
 .root {
   --forest: #12392b;
   --ink: #172f26;

@@ -1,17 +1,24 @@
-import type { Metadata } from "next";
+import type { GetStaticProps, InferGetStaticPropsType } from "next";
+import Head from "next/head";
+import { ProjectFrame, getProject } from "@/components/project-frame";
+import { StoreTracking } from "@/app/services/stores/store-tracking";
+import { absoluteUrl, siteConfig } from "@/lib/site-config";
 import Image from "next/image";
 import Link from "next/link";
-import { pageAlternates } from "@/lib/page-alternates";
 import { services } from "@/lib/service-orders";
 import { formatMoney, pricing } from "@/config/pricing";
-import s from "./catalog.module.css";
+import s from "@/app/services/catalog.module.css";
 
-export const metadata: Metadata = {
-  title: "خدمات لوسيل الرقمية",
-  description: "خدمات لوسيل الرقمية: إنشاء المتاجر والمواقع، مونتاج الفيديو، ملفات إكسل وتصميم منشورات التواصل. اختر الخدمة وحدّد متطلبات مشروعك.",
-  alternates: pageAlternates("/services"),
-  openGraph: { title: "خدمات لوسيل الرقمية", description: "من فكرتك إلى مشروع جاهز. اختر الخدمة الرقمية المناسبة وحدّد تفاصيل مشروعك مع فريق لوسيل.", url: "/services", type: "website" },
-};
+type CatalogService = { slug: string; name: string; description: string; price: string | null };
+type Props = { catalogServices: CatalogService[]; storePrice: string; measurementId: string | null };
+
+// Match the existing lightweight stores route: prerender the catalog without
+// shipping the App Router runtime or the full service-question definitions.
+export const getStaticProps: GetStaticProps<Props> = async () => ({ props: {
+  catalogServices: services.map(({slug, name, description, price}) => ({slug, name, description, price: price ?? null})),
+  storePrice: formatMoney(pricing.packages.launch.annualPrice),
+  measurementId: process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID ?? null,
+} });
 
 type IconName = "shopping-bag" | "window" | "play" | "table-cells" | "square-3-stack-3d";
 const artwork: Record<string, { icon: IconName; image: string; alt: string }> = {
@@ -25,8 +32,42 @@ function ServiceIcon({ name, label }: { name: IconName; label: string }) {
   return <Image src={`/images/services/catalog/icons/${name}.svg`} width={30} height={30} alt={label} aria-hidden="true" unoptimized />;
 }
 
-export default function ServicesPage() {
-  return <main id="main-content" className={s.root} data-services-catalog>
+export default function ServicesPage({catalogServices, storePrice, measurementId}: InferGetStaticPropsType<typeof getStaticProps>) {
+  const canonical = absoluteUrl("/services");
+  const title = "خدمات لوسيل الرقمية | لوسيل";
+  const description = "خدمات لوسيل الرقمية: إنشاء المتاجر والمواقع، مونتاج الفيديو، ملفات إكسل وتصميم منشورات التواصل. اختر الخدمة وحدّد متطلبات مشروعك.";
+  const image = absoluteUrl("/images/services/catalog/hero.webp");
+  const organization = {"@context":"https://schema.org", "@type":"Organization", "@id":`${siteConfig.url}/#organization`, name:siteConfig.name, url:siteConfig.url, logo:{"@type":"ImageObject",url:absoluteUrl("/icon.svg"),width:64,height:64}, description:siteConfig.description};
+  return <><Head>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="referrer" content="origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <meta name="application-name" content={siteConfig.name} />
+    <meta name="author" content={siteConfig.publisher} />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hrefLang="ar-QA" href={canonical} />
+    <link rel="alternate" hrefLang="x-default" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:locale" content="ar_QA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1774" />
+    <meta property="og:image:height" content="887" />
+    <meta property="og:image:alt" content="نماذج توضيحية لخدمات لوسيل الرقمية" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(organization).replace(/</g,"\\u003c")}} />
+  </Head><div className={s.frame}><ProjectFrame pathname="/services" project={getProject("/services")!}><main id="main-content" className={s.root} data-services-catalog>
     <header className={s.hero}>
       <Image className={s.heroImage} src="/images/services/catalog/hero.webp" alt="نماذج توضيحية لمتجر إلكتروني وفيديو وملف إكسل" fill sizes="100vw" preload />
       <div className={s.heroInner}>
@@ -44,7 +85,7 @@ export default function ServicesPage() {
     <nav id="available-services" className={s.serviceNav} aria-label="انتقل إلى الخدمة المناسبة">
       <div className={s.navInner}>
         <a href="#store-service"><ServiceIcon name="shopping-bag" label="متاجر لوسيل" /><span>متاجر لوسيل</span></a>
-        {services.map(service => <a key={service.slug} href={`#${service.slug}-service`}>
+        {catalogServices.map(service => <a key={service.slug} href={`#${service.slug}-service`}>
           <ServiceIcon name={(artwork[service.slug] ?? artwork["website-design"]).icon} label={service.name} />
           <span>{service.name}</span>
         </a>)}
@@ -59,7 +100,7 @@ export default function ServicesPage() {
         <p className={s.eyebrow}>الخدمة الأبرز</p>
         <h2 id="store-title">متاجر لوسيل</h2>
         <p className={s.featureDescription}>متجر إلكتروني متكامل بهوية احترافية لعرض منتجاتك وبيعها عبر الإنترنت، مع تصميم وتجهيز يراعي احتياجات مشروعك.</p>
-        <p className={s.price}>{formatMoney(pricing.packages.launch.annualPrice)} سنويًا</p>
+        <p className={s.price}>{storePrice} سنويًا</p>
         <div className={s.actions}>
           <Link className={s.primary} href="/services/stores#chat">طلب المتجر</Link>
           <Link className={s.textLink} href="/services/stores">تفاصيل الخدمة</Link>
@@ -73,7 +114,7 @@ export default function ServicesPage() {
         <p>حلول رقمية متكاملة تدعم حضورك على الإنترنت وإدارة محتواك وبياناتك.</p>
       </div>
       <div className={s.rows}>
-        {services.map(service => {
+        {catalogServices.map(service => {
           const visual = artwork[service.slug] ?? artwork["website-design"];
           return <article className={s.serviceRow} id={`${service.slug}-service`} key={service.slug}>
             <div className={s.rowCopy}>
@@ -103,5 +144,5 @@ export default function ServicesPage() {
         </ol>
       </div>
     </section>
-  </main>;
+  </main></ProjectFrame></div><StoreTracking measurementId={measurementId ?? undefined} /></>;
 }
