@@ -19,12 +19,12 @@ export const getStaticProps: GetStaticProps<Props> = async () => ({ props: {
   catalogServices: services.map(({slug, name, description, price}) => ({slug, name, description, price: price ?? null})),
   storePrice: formatMoney(pricing.packages.launch.annualPrice),
   measurementId: process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID ?? null,
-  images: Object.fromEntries(["hero", "store", "web", "video", "excel", "social"].map(name => [name, getImageProps({
+  images: JSON.parse(JSON.stringify(Object.fromEntries(["hero", "store", "web", "video", "excel", "social"].map(name => [name, getImageProps({
     src: `/images/services/catalog/${name}.webp`, alt: "", fill: true,
     sizes: name === "hero" ? "100vw" : name === "store" ? "(max-width: 760px) 100vw, 56vw" : "(max-width: 760px) 100vw, 42vw",
     loading: name === "hero" ? "eager" : "lazy",
     ...(name === "hero" ? {fetchPriority: "high" as const} : {}),
-  }).props])),
+  }).props])))),
 } });
 
 type IconName = "shopping-bag" | "window" | "play" | "table-cells" | "square-3-stack-3d";
