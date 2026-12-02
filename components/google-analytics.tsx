@@ -29,7 +29,7 @@ function pageView(pathname: string) {
 
 export function GoogleAnalytics({ measurementId }: { measurementId: string }) {
   const pathname = usePathname();
-  useEffect(() => { pageView(pathname); }, [pathname]);
+  useEffect(() => { pageView(pathname ?? window.location.pathname); }, [pathname]);
 
   return <Script
     id="ga4-library"
@@ -48,7 +48,7 @@ export function GoogleAnalytics({ measurementId }: { measurementId: string }) {
         allow_ad_personalization_signals: false,
       });
       ga4Initialized = true;
-      pageView(pathname);
+      pageView(pathname ?? window.location.pathname);
     }}
   />;
 }

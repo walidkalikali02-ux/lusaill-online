@@ -34,6 +34,12 @@ export default function ServicesPage() {
       <div className={s.wrap}>
         <div className={s.sectionHeading}><h2 id="services-title">اختر الخدمة المناسبة</h2><p>حدّد التفاصيل في الطلب ليُراجع الفريق نطاق العمل والتكلفة.</p></div>
         <div className={s.catalogGrid}>
+          <article className={s.serviceCard} data-tone="web">
+            <div className={s.cardTop}><span>متاجر لوسيل</span><span>تجارة إلكترونية</span></div>
+            <h3>متجرك الإلكتروني بهويتك</h3>
+            <p>متجر على دومينك مع الدفع والتوصيل، دون عمولة على المبيعات.</p>
+            <div className={s.cardBottom}><Link className={s.button} href="/services/stores">اكتشف متاجر لوسيل</Link></div>
+          </article>
           {services.map(service => {
             const category = categories[service.slug as keyof typeof categories];
             return <article className={s.serviceCard} data-tone={category?.tone} key={service.slug}>

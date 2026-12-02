@@ -52,7 +52,7 @@ for (const match of sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) assert(new D
 const categoryPath = '/categories/digital-life';
 const firstCategory = await get(`${origin}${categoryPath}`);
 const secondCategory = await get(`${origin}${categoryPath}?page=2`);
-assert.notEqual(firstCategory.match(/<title>(.*?)<\/title>/)?.[1], secondCategory.match(/<title>(.*?)<\/title>/)?.[1], 'Pagination titles must differ');
+assert.notEqual(firstCategory.match(/<title\b[^>]*>(.*?)<\/title>/)?.[1], secondCategory.match(/<title\b[^>]*>(.*?)<\/title>/)?.[1], 'Pagination titles must differ');
 assert(secondCategory.includes(`"url":"${official}${categoryPath}?page=2"`), 'Pagination schema URL mismatch');
 assert(secondCategory.includes(`href="${categoryPath}"`), 'Pagination must link to canonical first page');
 for (const page of ['0', '-1', 'invalid', '999999']) {
@@ -66,7 +66,7 @@ assert(!crawlAllowed(topicPath + "?page=2&section=test"), "Filtered topic pagina
 assert(topicFirst.includes('href="' + topicPath + '?page=2"'), "Topic page 2 is not linked from page 1");
 assert(topicSecond.includes('<link rel="canonical" href="' + official + topicPath + '?page=2"'), "Topic pagination canonical is not self-referencing");
 assert(topicSecond.includes('href="' + topicPath + '"'), "Topic page 2 does not link to canonical page 1");
-assert.notEqual(topicFirst.match(/<title>(.*?)<\/title>/)?.[1], topicSecond.match(/<title>(.*?)<\/title>/)?.[1], "Topic pagination titles must differ");
+assert.notEqual(topicFirst.match(/<title\b[^>]*>(.*?)<\/title>/)?.[1], topicSecond.match(/<title\b[^>]*>(.*?)<\/title>/)?.[1], "Topic pagination titles must differ");
 assert.equal((await fetch(origin + topicPath + "?page=999999")).status, 404);
 const missing = await fetch(origin + "/seo-check-missing-page");
 assert.equal(missing.status, 404);
@@ -129,7 +129,8 @@ await mapLimit(urls, async (url) => {
   if (++checked % 40 === 0) console.log(`Checked ${checked} HTML/link requests`);
   const html = await pageResponse.text();
   assert(/<html[^>]*lang="ar"[^>]*dir="rtl"/.test(html), `Arabic direction missing: ${url}`);
-  for (const language of ['ar-EG', 'x-default']) {
+  const languageLocale=new URL(url).pathname==='/services/stores'?'ar-QA':'ar-EG';
+  for (const language of [languageLocale, 'x-default']) {
     const alternate = [...html.matchAll(/<link\b[^>]*>/g)].find((m) => new RegExp(`hreflang="${language}"`, 'i').test(m[0]))?.[0];
     const href = alternate?.match(/href="([^"]+)"/)?.[1]?.replace(/&amp;/g, '&');
     assert(href && new URL(href).href === new URL(url).href, `Page-specific hreflang missing: ${language} ${url}`);
@@ -140,7 +141,7 @@ await mapLimit(urls, async (url) => {
   assert(!/<meta name="robots" content="[^"]*noindex/.test(html), `Noindex in sitemap: ${url}`);
   assert.equal(new URL(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? origin).href, new URL(url).href, `Canonical mismatch: ${url}`);
   assert.equal(new URL(html.match(/<meta property="og:url" content="([^"]+)"/)?.[1] ?? origin).href, new URL(url).href, `OG URL mismatch: ${url}`);
-  const title = html.match(/<title>(.*?)<\/title>/)?.[1]; assert(title, `Missing title: ${url}`);
+  const title = html.match(/<title\b[^>]*>(.*?)<\/title>/)?.[1]; assert(title, `Missing title: ${url}`);
   const titleLength = title.replace(/&amp;/g, "&").length;
   if(titleLength > 60) longTitleCount++;
   assert(titleLength <= 120, `Unusually long title (review for search-result usability): ${url}`);
@@ -148,8 +149,16 @@ await mapLimit(urls, async (url) => {
   const desc = html.match(/<meta name="description" content="([^"]+)"/)?.[1]; assert(desc, `Description missing: ${url}`);
   assert(desc.replace(/&amp;/g, "&").length <= 160, `Long description: ${url}`);
   assert(!descriptions.has(desc), `Duplicate description: ${url}`); descriptions.add(desc);
-  const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const schemas = [...html.matchAll(/<script\b[^>]*\btype="application\/ld\+json"[^>]*>(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const routePath = new URL(url).pathname;
+  if(routePath === '/services/stores') {
+    const graph=schemas.flatMap(schema=>schema['@graph']??[schema]);
+    const service=graph.find(schema=>schema['@type']==='Service');
+    const faq=graph.find(schema=>schema['@type']==='FAQPage');
+    assert.deepEqual(service?.areaServed,['QA'],'Stores service must describe the launched Qatar market');
+    assert(graph.some(schema=>schema['@type']==='Organization'&&schema['@id']===service?.provider?.['@id']),'Stores provider reference must resolve');
+    assert(faq?.mainEntity?.length&&html.includes('id="faq"'),'Stores FAQ schema and visible section must be retained');
+  }
   // Detail pages have a meaningful parent hierarchy; top-level directories need not.
   const requiresBreadcrumb = /^\/(articles|knowledge|guides|food-safety|topics|categories)\/[^/]+/.test(routePath);
   if(requiresBreadcrumb) assert(schemas.some((s) => s['@type'] === 'BreadcrumbList'), `Detail-page Breadcrumb missing: ${url}`);

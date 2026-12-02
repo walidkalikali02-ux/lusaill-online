@@ -8,10 +8,14 @@ export function supabaseRequest(path: string, init: RequestInit = {}, token?: st
   headers.set("apikey", key);
   if (token) headers.set("Authorization", "Bearer " + token);
   if (init.body) headers.set("Content-Type", "application/json");
-  return fetch(base.replace(/\/$/, "") + path, { ...init, headers, cache: "no-store", signal: AbortSignal.timeout(10000) });
+  return fetch(base.replace(/\/$/, "") + path, { ...init, headers, cache: "no-store", signal: init.signal ?? AbortSignal.timeout(10000) });
 }
 
 export async function isOrderAdmin(token: string) {
   const response = await supabaseRequest("/rest/v1/cms_admins?select=user_id&limit=1", {}, token);
-  return response.ok && (await response.json()).length === 1;
+  if (response.status === 401 || response.status === 403) return false;
+  if (!response.ok) throw new Error("Admin authorization is unavailable");
+  const rows: unknown = await response.json();
+  if (!Array.isArray(rows)) throw new Error("Invalid admin authorization response");
+  return rows.length === 1;
 }

@@ -10,6 +10,8 @@
     "build": "npm run editorial:qa && npm run seo:paths && next build",
     "start": "next start",
     "lint": "eslint .",
+    "test:stores": "tsx --test tests/stores.test.ts",
+    "test:stores:server": "node --import tsx --import ./tests/register-server-test-loader.mjs --test tests/stores-server.test.ts",
     "seo:qa": "node scripts/seo-qa.mjs",
     "seo:audit": "node scripts/seo-audit.mjs",
     "seo:audit:test": "node scripts/test-seo-audit.mjs",
@@ -20,9 +22,11 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
-    "next": "16.4.3",
+    "libphonenumber-js": "1.13.17",
+    "next": "16.4.6",
     "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "react-dom": "19.2.6",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.1.14",
@@ -30,8 +34,9 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "eslint": "9.39.4",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.4.6",
     "tailwindcss": "4.1.14",
+    "tsx": "4.23.15",
     "typescript": "5.9.3"
   },
   "type": "module",

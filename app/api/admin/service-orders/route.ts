@@ -1,17 +1,19 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isOrderAdmin, supabaseRequest } from "@/lib/order-storage";
 import { getService, statuses } from "@/lib/service-orders";
+import { listStoreLeads, updateStoreLead } from "@/lib/store-lead-admin";
+import { sameOrigin as isSameOrigin } from "@/lib/request-origin";
 
 const cookieName = "lusail-orders-session";
 const columns = "id,service,name,email,answers,status,created_at";
 const fail = (status: number, error: string) => NextResponse.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
 const forbidden = () => fail(401, "سجّل الدخول بحساب الإدارة.");
 const unavailable = () => fail(503, "تعذّر الوصول إلى الطلبات الآن.");
-const isSameOrigin = (request: NextRequest) => request.headers.get("origin") === request.nextUrl.origin;
 
 export async function GET(request: NextRequest) {
   const token = request.cookies.get(cookieName)?.value;
   if (!token) return forbidden();
+  if (request.nextUrl.searchParams.get("kind") === "stores") return listStoreLeads(request, token);
   const page = Number(request.nextUrl.searchParams.get("page") ?? "0");
   if (!Number.isSafeInteger(page) || page < 0 || page > 10000) return fail(400, "رقم الصفحة غير صالح.");
   const filters = request.nextUrl.searchParams;
@@ -94,7 +96,9 @@ export async function PATCH(request: NextRequest) {
   const token = request.cookies.get(cookieName)?.value;
   if (!token) return forbidden();
   try {
-    const { id, status } = await request.json();
+    const payload = await request.json();
+    if (payload?.kind === "stores") return updateStoreLead(payload, token);
+    const { id, status } = payload;
     if (typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id) ||
         typeof status !== "string" || !Object.hasOwn(statuses, status)) return fail(400, "حالة الطلب غير صالحة.");
     if (!await isOrderAdmin(token)) return forbidden();
