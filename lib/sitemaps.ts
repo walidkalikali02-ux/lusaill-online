@@ -56,6 +56,7 @@ export function sitemapGroups(): Record<string, MetadataRoute.Sitemap> {
     { url: absoluteUrl("/caricatures/gaza-flooded-tents"), lastModified: new Date("2026-11-08"), changeFrequency: "monthly", priority: 0.85, images: [absoluteUrl("/images/caricatures/gaza-flooded-tents.jpg")] },
     { url: absoluteUrl("/caricatures/ai-ram-crisis"), lastModified: new Date("2026-11-08"), changeFrequency: "monthly", priority: 0.85, images: [absoluteUrl("/images/caricatures/ai-ram-crisis.jpg")] },
     { url: absoluteUrl("/services"), changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/alkhayat"), changeFrequency: "monthly", priority: 0.8, images: [absoluteUrl("/images/alkhayat-social.png")] },
     { url: absoluteUrl("/services/website-design"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/services/video-editing"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/services/excel"), changeFrequency: "monthly", priority: 0.8 },
