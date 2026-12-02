@@ -1,16 +1,17 @@
+/* eslint-disable @next/next/no-img-element -- Next getImageProps supplies optimized responsive images at build time without image component hydration. */
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import Head from "next/head";
 import { ProjectFrame, getProject } from "@/components/project-frame";
 import { StoreTracking } from "@/app/services/stores/store-tracking";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { services } from "@/lib/service-orders";
 import { formatMoney, pricing } from "@/config/pricing";
 import s from "@/app/services/catalog.module.css";
 
 type CatalogService = { slug: string; name: string; description: string; price: string | null };
-type Props = { catalogServices: CatalogService[]; storePrice: string; measurementId: string | null };
+type Props = { catalogServices: CatalogService[]; storePrice: string; measurementId: string | null; images: Record<string, ReturnType<typeof getImageProps>["props"]> };
 
 // Match the existing lightweight stores route: prerender the catalog without
 // shipping the App Router runtime or the full service-question definitions.
@@ -18,6 +19,12 @@ export const getStaticProps: GetStaticProps<Props> = async () => ({ props: {
   catalogServices: services.map(({slug, name, description, price}) => ({slug, name, description, price: price ?? null})),
   storePrice: formatMoney(pricing.packages.launch.annualPrice),
   measurementId: process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID ?? null,
+  images: Object.fromEntries(["hero", "store", "web", "video", "excel", "social"].map(name => [name, getImageProps({
+    src: `/images/services/catalog/${name}.webp`, alt: "", fill: true,
+    sizes: name === "hero" ? "100vw" : name === "store" ? "(max-width: 760px) 100vw, 56vw" : "(max-width: 760px) 100vw, 42vw",
+    loading: name === "hero" ? "eager" : "lazy",
+    ...(name === "hero" ? {fetchPriority: "high" as const} : {}),
+  }).props])),
 } });
 
 type IconName = "shopping-bag" | "window" | "play" | "table-cells" | "square-3-stack-3d";
@@ -29,10 +36,10 @@ const artwork: Record<string, { icon: IconName; image: string; alt: string }> = 
 };
 
 function ServiceIcon({ name, label }: { name: IconName; label: string }) {
-  return <Image src={`/images/services/catalog/icons/${name}.svg`} width={30} height={30} alt={label} aria-hidden="true" unoptimized />;
+  return <img src={`/images/services/catalog/icons/${name}.svg`} width={30} height={30} alt={label} aria-hidden="true" loading="lazy" decoding="async" />;
 }
 
-export default function ServicesPage({catalogServices, storePrice, measurementId}: InferGetStaticPropsType<typeof getStaticProps>) {
+export default function ServicesPage({catalogServices, storePrice, measurementId, images}: InferGetStaticPropsType<typeof getStaticProps>) {
   const canonical = absoluteUrl("/services");
   const title = "خدمات لوسيل الرقمية | لوسيل";
   const description = "خدمات لوسيل الرقمية: إنشاء المتاجر والمواقع، مونتاج الفيديو، ملفات إكسل وتصميم منشورات التواصل. اختر الخدمة وحدّد متطلبات مشروعك.";
@@ -40,6 +47,7 @@ export default function ServicesPage({catalogServices, storePrice, measurementId
   const organization = {"@context":"https://schema.org", "@type":"Organization", "@id":`${siteConfig.url}/#organization`, name:siteConfig.name, url:siteConfig.url, logo:{"@type":"ImageObject",url:absoluteUrl("/icon.svg"),width:64,height:64}, description:siteConfig.description};
   return <><Head>
     <title>{title}</title>
+    <link rel="preload" as="image" imageSrcSet={images.hero.srcSet} imageSizes={images.hero.sizes} fetchPriority="high" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="index, follow" />
@@ -69,7 +77,7 @@ export default function ServicesPage({catalogServices, storePrice, measurementId
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(organization).replace(/</g,"\\u003c")}} />
   </Head><div className={s.frame}><ProjectFrame pathname="/services" project={getProject("/services")!}><main id="main-content" className={s.root} data-services-catalog>
     <header className={s.hero}>
-      <Image className={s.heroImage} src="/images/services/catalog/hero.webp" alt="نماذج توضيحية لمتجر إلكتروني وفيديو وملف إكسل" fill sizes="100vw" preload />
+      <img {...images.hero} className={s.heroImage} alt="نماذج توضيحية لمتجر إلكتروني وفيديو وملف إكسل" />
       <div className={s.heroInner}>
         <div className={s.heroCopy}>
           <h1><span>من فكرتك إلى</span><span>مشروع جاهز</span></h1>
@@ -94,7 +102,7 @@ export default function ServicesPage({catalogServices, storePrice, measurementId
 
     <section id="store-service" className={s.featured} aria-labelledby="store-title">
       <div className={s.featureImage}>
-        <Image src="/images/services/catalog/store.webp" alt="نموذج توضيحي لمتجر لعرض الأثاث ومنتجات المنزل على شاشة حاسوب" fill sizes="(max-width: 760px) 100vw, 56vw" />
+        <img {...images.store} alt="نموذج توضيحي لمتجر لعرض الأثاث ومنتجات المنزل على شاشة حاسوب" />
       </div>
       <div className={s.featureCopy}>
         <p className={s.eyebrow}>الخدمة الأبرز</p>
@@ -126,7 +134,7 @@ export default function ServicesPage({catalogServices, storePrice, measurementId
                 <Link className={s.textLink} href={`/services/${service.slug}`} aria-label={`تفاصيل ${service.name}`}>تفاصيل الخدمة</Link>
               </div>
             </div>
-            <div className={s.rowImage}><Image src={`/images/services/catalog/${visual.image}.webp`} alt={visual.alt} fill sizes="(max-width: 760px) 100vw, 42vw" /></div>
+            <div className={s.rowImage}><img {...images[visual.image]} alt={visual.alt} /></div>
           </article>;
         })}
       </div>
