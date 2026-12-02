@@ -8,16 +8,18 @@ import { getImageProps } from "next/image";
 import Link from "next/link";
 import { services } from "@/lib/service-orders";
 import { formatMoney, pricing } from "@/config/pricing";
+import { activeStoreMarket } from "@/config/store-markets";
 import s from "@/app/services/catalog.module.css";
 
 type CatalogService = { slug: string; name: string; description: string; price: string | null };
-type Props = { catalogServices: CatalogService[]; storePrice: string; measurementId: string | null; images: Record<string, ReturnType<typeof getImageProps>["props"]> };
+type Props = { catalogServices: CatalogService[]; storePrice: string; locale: string; measurementId: string | null; images: Record<string, ReturnType<typeof getImageProps>["props"]> };
 
 // Match the existing lightweight stores route: prerender the catalog without
 // shipping the App Router runtime or the full service-question definitions.
 export const getStaticProps: GetStaticProps<Props> = async () => ({ props: {
   catalogServices: services.map(({slug, name, description, price}) => ({slug, name, description, price: price ?? null})),
   storePrice: formatMoney(pricing.packages.launch.annualPrice),
+  locale: activeStoreMarket.locale,
   measurementId: process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID ?? null,
   images: JSON.parse(JSON.stringify(Object.fromEntries(["hero", "store", "web", "video", "excel", "social"].map(name => [name, getImageProps({
     src: `/images/services/catalog/${name}.webp`, alt: "", fill: true,
@@ -39,7 +41,7 @@ function ServiceIcon({ name, label }: { name: IconName; label: string }) {
   return <img src={`/images/services/catalog/icons/${name}.svg`} width={30} height={30} alt={label} aria-hidden="true" loading="lazy" decoding="async" />;
 }
 
-export default function ServicesPage({catalogServices, storePrice, measurementId, images}: InferGetStaticPropsType<typeof getStaticProps>) {
+export default function ServicesPage({catalogServices, storePrice, locale, measurementId, images}: InferGetStaticPropsType<typeof getStaticProps>) {
   const canonical = absoluteUrl("/services");
   const title = "خدمات لوسيل الرقمية | لوسيل";
   const description = "خدمات لوسيل الرقمية: إنشاء المتاجر والمواقع، مونتاج الفيديو، ملفات إكسل وتصميم منشورات التواصل. اختر الخدمة وحدّد متطلبات مشروعك.";
@@ -58,11 +60,11 @@ export default function ServicesPage({catalogServices, storePrice, measurementId
     <meta name="author" content={siteConfig.publisher} />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any" />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hrefLang="ar-QA" href={canonical} />
+    <link rel="alternate" hrefLang={locale} href={canonical} />
     <link rel="alternate" hrefLang="x-default" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteConfig.name} />
-    <meta property="og:locale" content="ar_QA" />
+    <meta property="og:locale" content={locale.replace("-", "_")} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

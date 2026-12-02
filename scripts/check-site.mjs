@@ -129,7 +129,7 @@ await mapLimit(urls, async (url) => {
   if (++checked % 40 === 0) console.log(`Checked ${checked} HTML/link requests`);
   const html = await pageResponse.text();
   assert(/<html[^>]*lang="ar"[^>]*dir="rtl"/.test(html), `Arabic direction missing: ${url}`);
-  const languageLocale=new URL(url).pathname==='/services/stores'?'ar-QA':'ar-EG';
+  const languageLocale=['/services','/services/stores'].includes(new URL(url).pathname)?'ar-QA':'ar-EG';
   for (const language of [languageLocale, 'x-default']) {
     const alternate = [...html.matchAll(/<link\b[^>]*>/g)].find((m) => new RegExp(`hreflang="${language}"`, 'i').test(m[0]))?.[0];
     const href = alternate?.match(/href="([^"]+)"/)?.[1]?.replace(/&amp;/g, '&');
