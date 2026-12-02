@@ -31,12 +31,13 @@ export function getProject(pathname: string) {
 }
 
 export function ProjectFrame({ pathname, project, children }: { pathname: string; project: NonNullable<ReturnType<typeof getProject>>; children: ReactNode }) {
+  const links = pathname === "/services" ? [...project.links, ["/about", "من نحن"]] : project.links;
   return <>
     <header className="project-masthead" data-project={project.home}>
       <div className="shell project-masthead-inner">
         <Link className="project-brand" href={project.home}><LusailMark size={35} className="project-brand-icon" /><span className="project-brand-wordmark"><strong>{project.name}</strong><small>{project.label}</small></span></Link>
         <nav aria-label={`تنقل ${project.name}`}>
-          {project.links.map(([href, label]) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>)}
+          {links.map(([href, label]) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>)}
         </nav>
         <Link className="project-company-link" href="/#projects">مشاريع شركة لوسيل <span aria-hidden="true">↗</span></Link>
       </div>
@@ -45,7 +46,7 @@ export function ProjectFrame({ pathname, project, children }: { pathname: string
     <footer className="project-footer"><div className="shell project-masthead-inner">
       <Link className="project-brand" href={project.home}><LusailMark size={35} className="project-brand-icon" /><span className="project-brand-wordmark"><strong>{project.name}</strong><small>أحد مشاريع شركة لوسيل</small></span></Link>
       <nav aria-label={`روابط ${project.name}`}>
-        {project.links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
+        {links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
         <Link href="/privacy">الخصوصية</Link>
       </nav>
       <Link className="project-company-link" href="/">شركة لوسيل <span aria-hidden="true">↗</span></Link>
