@@ -1,70 +1,105 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { pageAlternates } from "@/lib/page-alternates";
 import { services } from "@/lib/service-orders";
-import s from "./studio.module.css";
+import { formatMoney, pricing } from "@/config/pricing";
+import s from "./catalog.module.css";
 
 export const metadata: Metadata = {
   title: "خدمات لوسيل الرقمية",
-  description: "اطلب إنشاء موقع، مونتاج فيديو، إنشاء أو تعديل ملف إكسل، أو تصميم منشورات التواصل. حدّد متطلباتك في محادثة قصيرة.",
+  description: "خدمات لوسيل الرقمية: إنشاء المتاجر والمواقع، مونتاج الفيديو، ملفات إكسل وتصميم منشورات التواصل. اختر الخدمة وحدّد متطلبات مشروعك.",
   alternates: pageAlternates("/services"),
-  openGraph: { title: "خدمات لوسيل الرقمية", description: "اطلب خدمة رقمية وحدّد تفاصيل مشروعك خطوة بخطوة.", url: "/services", type: "website" },
+  openGraph: { title: "خدمات لوسيل الرقمية", description: "من فكرتك إلى مشروع جاهز. اختر الخدمة الرقمية المناسبة وحدّد تفاصيل مشروعك مع فريق لوسيل.", url: "/services", type: "website" },
 };
 
-const categories = {
-  "website-design": { label: "ويب", symbol: "↗", tone: "web" },
-  "video-editing": { label: "فيديو", symbol: "▶", tone: "video" },
-  excel: { label: "بيانات", symbol: "▦", tone: "data" },
-  "social-design": { label: "تصميم", symbol: "✳", tone: "social" },
-} as const;
+type IconName = "shopping-bag" | "window" | "play" | "table-cells" | "square-3-stack-3d";
+const artwork: Record<string, { icon: IconName; image: string; alt: string }> = {
+  "website-design": { icon: "window", image: "web", alt: "نموذج توضيحي لموقع شركة بالعربية على شاشة حاسوب" },
+  "video-editing": { icon: "play", image: "video", alt: "نموذج توضيحي لمونتاج فيديو ومعالجة المقاطع على شاشة حاسوب" },
+  excel: { icon: "table-cells", image: "excel", alt: "نموذج توضيحي لملف إكسل لمتابعة المنتجات والكميات" },
+  "social-design": { icon: "square-3-stack-3d", image: "social", alt: "نماذج توضيحية لمنشورات التواصل بهوية بصرية متناسقة" },
+};
+
+function ServiceIcon({ name, label }: { name: IconName; label: string }) {
+  return <Image src={`/images/services/catalog/icons/${name}.svg`} width={30} height={30} alt={label} aria-hidden="true" unoptimized />;
+}
 
 export default function ServicesPage() {
-  return <main id="main-content" className={s.root}>
-    <header className={s.catalogHero}>
-      <div className={s.heroCopy}>
-        <p className={s.kicker}>خدمات لوسيل الرقمية</p>
-        <h1>ما الذي تريد<br />إنجازه اليوم؟</h1>
-        <p className={s.lead}>من إطلاق موقعك إلى تجهيز فيديو أو ملف عمل. اختر الخدمة وأخبرنا بما تحتاجه في محادثة قصيرة.</p>
-        <a className={s.button} href="#available-services">استكشف الخدمات <span aria-hidden="true">↓</span></a>
+  return <main id="main-content" className={s.root} data-services-catalog>
+    <header className={s.hero}>
+      <Image className={s.heroImage} src="/images/services/catalog/hero.webp" alt="نماذج توضيحية لمتجر إلكتروني وفيديو وملف إكسل" fill sizes="100vw" preload />
+      <div className={s.heroInner}>
+        <div className={s.heroCopy}>
+          <h1><span>من فكرتك إلى</span><span>مشروع جاهز</span></h1>
+          <p>نجمع التصميم والتقنية والمحتوى<br className={s.desktopBreak} /> لتبدأ مشروعك بخطوات واضحة.</p>
+          <div className={s.actions}>
+            <a className={s.primary} href="#available-services">استكشف الخدمات</a>
+            <a className={s.secondary} href="#how-we-work">كيف نعمل</a>
+          </div>
+        </div>
       </div>
-      <div className={s.heroPhoto} aria-hidden="true" />
     </header>
 
-    <section className={s.section} id="available-services" aria-labelledby="services-title">
-      <div className={s.wrap}>
-        <div className={s.sectionHeading}><h2 id="services-title">اختر الخدمة المناسبة</h2><p>حدّد التفاصيل في الطلب ليُراجع الفريق نطاق العمل والتكلفة.</p></div>
-        <div className={s.catalogGrid}>
-          <article className={s.serviceCard} data-tone="web">
-            <div className={s.cardTop}><span>متاجر لوسيل</span><span>تجارة إلكترونية</span></div>
-            <h3>متجرك الإلكتروني بهويتك</h3>
-            <p>متجر على دومينك مع الدفع والتوصيل، دون عمولة على المبيعات.</p>
-            <div className={s.cardBottom}><Link className={s.button} href="/services/stores">اكتشف متاجر لوسيل</Link></div>
-          </article>
-          {services.map(service => {
-            const category = categories[service.slug as keyof typeof categories];
-            return <article className={s.serviceCard} data-tone={category?.tone} key={service.slug}>
-              <div className={s.cardTop}><span className={s.icon} aria-hidden="true">{category?.symbol}</span><span>{category?.label}</span></div>
-              <h3>{service.name}</h3>
-              <p>{service.description}</p>
-              <div className={s.cardBottom}>
-                <strong>{service.price ?? "عرض سعر حسب الطلب"}</strong>
-                <div className={s.actions}>
-                  <Link className={s.button} href={`/services/request?service=${service.slug}`} aria-label={`ابدأ طلب ${service.name}`}>ابدأ الطلب <span aria-hidden="true">←</span></Link>
-                  <Link className={s.textLink} href={`/services/${service.slug}`} aria-label={`تفاصيل ${service.name}`}>تفاصيل الخدمة</Link>
-                </div>
-              </div>
-            </article>;
-          })}
+    <nav id="available-services" className={s.serviceNav} aria-label="انتقل إلى الخدمة المناسبة">
+      <div className={s.navInner}>
+        <a href="#store-service"><ServiceIcon name="shopping-bag" label="متاجر لوسيل" /><span>متاجر لوسيل</span></a>
+        {services.map(service => <a key={service.slug} href={`#${service.slug}-service`}>
+          <ServiceIcon name={(artwork[service.slug] ?? artwork["website-design"]).icon} label={service.name} />
+          <span>{service.name}</span>
+        </a>)}
+      </div>
+    </nav>
+
+    <section id="store-service" className={s.featured} aria-labelledby="store-title">
+      <div className={s.featureImage}>
+        <Image src="/images/services/catalog/store.webp" alt="نموذج توضيحي لمتجر لعرض الأثاث ومنتجات المنزل على شاشة حاسوب" fill sizes="(max-width: 760px) 100vw, 56vw" />
+      </div>
+      <div className={s.featureCopy}>
+        <p className={s.eyebrow}>الخدمة الأبرز</p>
+        <h2 id="store-title">متاجر لوسيل</h2>
+        <p className={s.featureDescription}>متجر إلكتروني متكامل بهوية احترافية لعرض منتجاتك وبيعها عبر الإنترنت، مع تصميم وتجهيز يراعي احتياجات مشروعك.</p>
+        <p className={s.price}>{formatMoney(pricing.packages.launch.annualPrice)} سنويًا</p>
+        <div className={s.actions}>
+          <Link className={s.primary} href="/services/stores#chat">طلب المتجر</Link>
+          <Link className={s.textLink} href="/services/stores">تفاصيل الخدمة</Link>
         </div>
       </div>
     </section>
-    <section className={s.process} aria-labelledby="process-title">
+
+    <section className={s.otherServices} aria-labelledby="other-services-title">
+      <div className={s.sectionHeading}>
+        <h2 id="other-services-title">خدمات أخرى لمشروعك</h2>
+        <p>حلول رقمية متكاملة تدعم حضورك على الإنترنت وإدارة محتواك وبياناتك.</p>
+      </div>
+      <div className={s.rows}>
+        {services.map(service => {
+          const visual = artwork[service.slug] ?? artwork["website-design"];
+          return <article className={s.serviceRow} id={`${service.slug}-service`} key={service.slug}>
+            <div className={s.rowCopy}>
+              <div className={s.rowTitle}><span className={s.iconTile}><ServiceIcon name={visual.icon} label={service.name} /></span><h3>{service.name}</h3></div>
+              <p>{service.description}</p>
+              {service.price && <p className={s.servicePrice}>{service.price}</p>}
+              <div className={s.actions}>
+                <Link className={s.primary} href={`/services/request?service=${service.slug}`} aria-label={`ابدأ طلب ${service.name}`}>طلب الخدمة</Link>
+                <Link className={s.textLink} href={`/services/${service.slug}`} aria-label={`تفاصيل ${service.name}`}>تفاصيل الخدمة</Link>
+              </div>
+            </div>
+            <div className={s.rowImage}><Image src={`/images/services/catalog/${visual.image}.webp`} alt={visual.alt} fill sizes="(max-width: 760px) 100vw, 42vw" /></div>
+          </article>;
+        })}
+      </div>
+      <p className={s.artworkNote}>الصور المعروضة نماذج توضيحية للخدمات.</p>
+    </section>
+
+    <section className={s.process} id="how-we-work" aria-labelledby="process-title">
       <div className={s.wrap}>
-        <h2 id="process-title">كيف يبدأ العمل؟</h2>
+        <p className={s.eyebrow}>كيف نعمل؟</p>
+        <h2 id="process-title">خطوات واضحة لبدء مشروعك</h2>
         <ol className={s.steps}>
           <li><strong>اختر الخدمة</strong><p>ابدأ من الخدمة الأقرب لما تريد إنجازه.</p></li>
-          <li><strong>صف مشروعك</strong><p>أجب عن الأسئلة وأضف التفاصيل والمراجع المتاحة.</p></li>
-          <li><strong>أرسل طلبك</strong><p>احتفظ برقم الطلب ليتواصل معك الفريق بعد المراجعة.</p></li>
+          <li><strong>صف مشروعك</strong><p>أخبرنا بمتطلباتك وأضف التفاصيل والمراجع المتاحة.</p></li>
+          <li><strong>نراجع التفاصيل</strong><p>يراجع الفريق نطاق العمل والتكلفة والخطوة التالية معك.</p></li>
         </ol>
       </div>
     </section>
