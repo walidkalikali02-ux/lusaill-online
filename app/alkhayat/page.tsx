@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { absoluteUrl } from "@/lib/site-config";
+import { pageAlternates } from "@/lib/page-alternates";
 import { KhayatHeader, KhayatInquiry, ProductTour } from "./interactive";
 import { khayat, khayatContactUrl } from "./content";
 import "./alkhayat.css";
@@ -9,7 +10,7 @@ import "./alkhayat.css";
 export const metadata: Metadata = {
   title: khayat.title,
   description: khayat.description,
-  alternates: { canonical: absoluteUrl(khayat.path), languages: { ar: absoluteUrl(khayat.path), "x-default": absoluteUrl(khayat.path) } },
+  alternates: pageAlternates(khayat.path),
   category: "business software",
   openGraph: { type: "website", locale: "ar_QA", title: khayat.title, description: khayat.description, url: khayat.path, images: [{ url: absoluteUrl("/images/alkhayat-social.png"), width: 1200, height: 630, alt: "الخياط — كل تفصيلة في مكانها" }] },
   twitter: { card: "summary_large_image", title: khayat.title, description: khayat.description, images: [absoluteUrl("/images/alkhayat-social.png")] },
