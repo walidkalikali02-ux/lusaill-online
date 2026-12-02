@@ -9,6 +9,7 @@ Date: 2026-12-02. Route: `/services`. Selected visual: displayed option 1.
 - State: Arabic RTL, light theme, catalog at top, initial navigation state, all images loaded. Source ends during the video row; Excel/social/process continue the same visual system using existing service data.
 - Full-view comparison before fixes: [iteration 1](docs/services-evidence/comparison-before.jpg). This initial overview horizontally normalized the source by 1.5%; corrected in the final comparison.
 - Full-view comparison after fixes: [iteration 2](docs/services-evidence/comparison-after.jpg), source left, implementation right, both cropped to 1008 × 1536.
+- Final performance iteration: the same catalog was prerendered through the existing Pages Router pattern. Responsive image attributes are generated with Next `getImageProps` at build time; tracking activates after interaction as on the stores landing. Desktop/mobile captures and the full/focused comparisons above were refreshed after this change and opened together with the selected source. No new actionable P0/P1/P2 differences were found.
 - Focused typography, hero and icon-strip comparison: [hero after fixes](docs/services-evidence/hero-after.jpg).
 - Responsive adaptation: [390-pixel mobile](docs/services-evidence/mobile.jpg). No separate mobile target was supplied; copy stacks above imagery with readable type and horizontally scrollable service navigation. Browser geometry also checked at 360, 768 and 1440 pixels.
 
