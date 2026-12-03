@@ -13,7 +13,7 @@
 }
 .root *, .root *::before, .root *::after { box-sizing: border-box; }
 .root a:focus-visible { outline: 3px solid #a77637; outline-offset: 5px; }
-.root h1, .root h2, .root h3, .root p { margin: 0; }
+.root h1, .root h2, .root h3, .root h4, .root p { margin: 0; }
 .root h1, .root h2, .root h3 { color: var(--forest); font-weight: 700; }
 .root section, .serviceNav { scroll-margin-top: 24px; }
 .wrap, .heroInner, .navInner, .featured, .otherServices { width: min(1280px, calc(100% - 72px)); margin-inline: auto; }
@@ -67,10 +67,77 @@
 .artworkNote { font-size: 14px; color: #66685d; margin-top: 20px !important; }
 .process { padding-block: 48px 54px; border-top: 1px solid #e4ded5; background: #f5f3ed; }
 .process h2 { margin-top: 8px; }
-.steps { list-style: decimal; padding-inline-start: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin: 28px 0 0; }
+.steps { list-style: decimal; padding-inline-start: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 28px 0 0; }
 .steps li { padding-inline-start: 4px; }
 .steps strong { font-size: 21px; font-weight: 600; }
 .steps p { margin-top: 6px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+
+.introduction, .faq { width: min(1280px, calc(100% - 72px)); margin-inline: auto; }
+.introduction { padding-block: 64px 46px; }
+.introHeading { max-width: 78ch; }
+.introHeading h2, .faq h2, .closing h2 { font-size: clamp(30px, 3.5vw, 45px); line-height: 1.5; margin-block: 8px 15px; }
+.introHeading > p:not(.eyebrow) { font-size: 19px; color: var(--muted); line-height: 1.9; }
+.introHeading > a { display: inline-block; margin-top: 15px; }
+.benefits, .featureColumns, .clarityColumns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+.benefits { margin-top: 32px; padding-block: 28px; border-block: 1px solid #e4ded5; }
+.benefits article + article { border-inline-start: 1px solid #e4ded5; padding-inline-start: 30px; }
+.benefits h3, .featureColumns h3, .storeTerms h3, .clarityColumns h3, .steps h3 { font-size: 22px; line-height: 1.6; margin-bottom: 8px; }
+.benefits p, .featureColumns p, .storeTerms p, .clarityColumns p { font-size: 17px; line-height: 1.9; color: var(--muted); }
+.priceCaption { font-size: 15px; color: var(--muted); margin-top: 4px !important; }
+.featured { padding-bottom: 64px; }
+.featureDetails { grid-column: 1 / -1; }
+.storeFit { max-width: 82ch; font-size: 20px; line-height: 1.8; margin-bottom: 28px !important; }
+.featureColumns { padding-bottom: 34px; }
+.storeTerms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; padding: 28px 32px; background: #f1ece2; border-radius: 12px; }
+.storeTerms p + p { margin-top: 10px; }
+.storeTerms a { display: inline-block; margin-top: 12px; }
+.serviceRow { align-items: start; padding-block: 44px; }
+.serviceRow + .serviceRow { border-top: 1px solid #e4ded5; }
+.serviceRow + .serviceRow .rowCopy { border: 0; padding-top: 0; }
+.rowCopy > .valueLine { color: var(--forest); font-size: 23px; font-weight: 600; line-height: 1.7; margin-block: 12px; }
+.rowCopy > .fitNote { margin-top: 16px; color: #63583e; }
+.rowCopy h4 { font-size: 17px; font-weight: 600; margin-top: 22px; }
+.deliverables { margin: 10px 0 0; padding-inline-start: 23px; font-size: 17px; line-height: 1.85; color: var(--muted); }
+.deliverables li + li { margin-top: 7px; }
+.deliverables li::marker { color: var(--gold); }
+.preparation { margin-top: 22px; padding-inline-start: 17px; border-inline-start: 2px solid #c5ab7f; }
+.preparation strong { font-size: 16px; font-weight: 600; }
+.preparation p { margin-top: 4px; font-size: 16px; color: var(--muted); line-height: 1.85; }
+.rowVisual { padding-top: 8px; }
+.scenario { padding: 24px; margin-top: 20px; background: #f1ece2; border-radius: 12px; }
+.scenario strong { display: block; color: #79501f; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.scenario p { font-size: 17px; color: var(--muted); line-height: 1.9; }
+.chooser { padding-block: 56px 64px; background: #f0ede5; }
+.chooser .eyebrow { color: #79501f; }
+.choiceList { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid #d9d3c8; }
+.choiceList li { border-bottom: 1px solid #d9d3c8; }
+.choiceList a { display: grid; grid-template-columns: 1.2fr 1.2fr .7fr; align-items: center; gap: 30px; padding: 24px 12px; }
+.choiceList a:hover { background: #e8e3d7; }
+.choiceList strong { font-size: 19px; font-weight: 600; line-height: 1.7; }
+.choiceList span { font-size: 17px; color: var(--muted); line-height: 1.8; }
+.choiceList b { font-size: 17px; font-weight: 500; color: var(--forest); text-decoration: underline; text-underline-offset: 6px; }
+.clarity { padding-block: 64px; }
+.clarityColumns { margin-top: 30px; }
+.clarityColumns article { padding-top: 22px; border-top: 2px solid #baa477; }
+.steps li::marker { color: var(--gold); font-weight: 600; }
+.steps h3 { font-size: 20px; }
+.faq { display: grid; grid-template-columns: .8fr 1.3fr; gap: 64px; padding-block: 64px; }
+.faqHeading > p:last-child { font-size: 18px; color: var(--muted); }
+.questions { border-top: 1px solid #d9d3c8; }
+.questions details { border-bottom: 1px solid #d9d3c8; padding-block: 20px; }
+.questions summary { cursor: pointer; font-size: 18px; line-height: 1.8; font-weight: 600; color: var(--forest); padding-inline-end: 12px; }
+.questions summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+.questions details > p { margin-top: 14px; color: var(--muted); font-size: 17px; line-height: 1.9; }
+.closing { padding-block: 64px 60px; background: var(--forest); color: #f9faf5; }
+.closing h2 { color: #fff; max-width: 25ch; }
+.closing .eyebrow { color: #e2c18a; }
+.closing .wrap > p:not(.eyebrow) { max-width: 70ch; font-size: 20px; line-height: 1.9; color: #e5ece2; }
+.closing .actions { margin-top: 28px; }
+.closing .primary { background: #faf8f4; color: var(--forest); border-color: #faf8f4; }
+.closing .primary:hover { background: #e8dfce; }
+.closing .secondary { background: transparent; color: #fff; border-color: #b9c8bc; }
+.closing .secondary:hover { background: #285340; }
+.closing .wrap > .closingNote { font-size: 16px !important; margin-top: 20px; }
 
 /* The catalog alone adopts the selected ivory masthead; detail pages keep theirs. */
 :global(body):has(.root) :global(.project-masthead) { background: #faf8f4; border: 0; color: #173a2e; }
@@ -86,9 +153,14 @@
   .featureDescription { font-size: 18px; }
   .primary, .secondary { padding-inline: 21px; font-size: 16px; }
   .serviceRow { gap: 36px; }
+  .benefits, .featureColumns, .clarityColumns { gap: 24px; }
+  .benefits article + article { padding-inline-start: 22px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faq { gap: 36px; }
 }
 @media (max-width: 760px) {
   .wrap, .heroInner, .navInner, .featured, .otherServices { width: calc(100% - 36px); }
+  .introduction, .faq { width: calc(100% - 36px); }
   :global(body):has(.root) :global(.project-masthead-inner) { width: calc(100% - 36px); padding-block: 14px; gap: 12px; }
   :global(body):has(.root) :global(.project-masthead .project-brand strong) { font-size: 22px; }
   :global(body):has(.root) :global(.project-company-link) { font-size: 12px; padding: 7px 9px; }
@@ -121,5 +193,21 @@
   .rowCopy .actions { gap: 12px 24px; }
   .process { padding-block: 34px 40px; }
   .steps { grid-template-columns: 1fr; gap: 22px; margin-top: 22px; }
+  .introduction { padding-block: 38px 12px; }
+  .introHeading > p:not(.eyebrow) { font-size: 18px; }
+  .benefits, .featureColumns, .clarityColumns { grid-template-columns: 1fr; gap: 24px; }
+  .benefits { margin-top: 22px; }
+  .benefits article + article { border: 0; padding-inline-start: 0; }
+  .featureDetails { margin-top: 20px; }
+  .storeFit { font-size: 18px; }
+  .storeTerms { grid-template-columns: 1fr; gap: 24px; padding: 23px 20px; }
+  .rowCopy > .valueLine { font-size: 21px; }
+  .rowVisual { padding: 0; }
+  .scenario { padding: 20px; margin-top: 14px; }
+  .chooser, .clarity, .closing { padding-block: 38px 42px; }
+  .choiceList a { grid-template-columns: 1fr; gap: 8px; padding: 22px 6px; }
+  .choiceList b { margin-top: 4px; }
+  .faq { grid-template-columns: 1fr; gap: 24px; padding-block: 42px; }
+  .closing .wrap > p:not(.eyebrow) { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .root a { transition: none; } }

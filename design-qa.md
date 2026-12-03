@@ -1,5 +1,7 @@
 # Design QA: Lusail services catalog
 
+Historical visual comparison for the original short catalog. The user requested a longer sales page on 3 December 2026; see [the expansion QA and verification limits](docs/services-sales-content-qa.md) for that revision. The image comparisons and final result below refer to the earlier design-matching scope.
+
 Date: 2026-12-02. Route: `/services`. Selected visual: displayed option 1.
 
 ## Evidence and normalization
