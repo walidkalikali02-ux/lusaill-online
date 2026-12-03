@@ -76,6 +76,9 @@
 .finalCta h2 { font-size: clamp(28px, 2.7vw, 38px); }
 .finalCta .primary { margin-top: 26px; }
 .backLink { display: block; width: fit-content; margin: 20px auto 0; font-size: 15px; color: var(--muted); }
+@media (min-width: 1101px) and (max-width: 1439px) {
+  .root h1 { font-size: 5vw; }
+}
 @media (max-width: 1100px) {
   .wrap, .frame :global(.shell) { width: calc(100% - 72px); }
   .hero { gap: 48px; padding-block: 42px 48px; }
