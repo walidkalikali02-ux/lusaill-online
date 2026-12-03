@@ -1,51 +1,49 @@
-# Design QA: Lusail services catalog
+# Design QA: Minimal social design service
 
-Historical visual comparison for the original short catalog. The user requested a longer sales page on 3 December 2026; see [the expansion QA and verification limits](docs/services-sales-content-qa.md) for that revision. The image comparisons and final result below refer to the earlier design-matching scope.
-
-Date: 2026-12-02. Route: `/services`. Selected visual: displayed option 1.
+Route: /services/social-design. User-selected visual: first displayed image in the Minimal refinement set. Previous catalog QA is retained in [the catalog report](docs/services-catalog-design-qa.md).
 
 ## Evidence and normalization
 
-- Source visual truth: [selected concept](docs/services-evidence/selected-concept.jpg), originally `outputs/services-concept-1.png` in the task workspace (1024 × 1536 pixels).
-- Implementation: [browser-rendered desktop capture](docs/services-evidence/desktop.jpg), localhost Next.js route. CSS viewport 1024 × 1536; browser capture 1008 pixels wide, approximately 1× density, scrollbar excluded. Use the top 1536 pixels of the full-page capture. Crop the source's last 16 pixels; do not stretch either image.
-- State: Arabic RTL, light theme, catalog at top, initial navigation state, all images loaded. Source ends during the video row; Excel/social/process continue the same visual system using existing service data.
-- Full-view comparison before fixes: [iteration 1](docs/services-evidence/comparison-before.jpg). This initial overview horizontally normalized the source by 1.5%; corrected in the final comparison.
-- Full-view comparison after fixes: [iteration 2](docs/services-evidence/comparison-after.jpg), source left, implementation right, both cropped to 1008 × 1536.
-- Final performance iteration: the same catalog was prerendered through the existing Pages Router pattern. Responsive image attributes are generated with Next `getImageProps` at build time; tracking activates after interaction as on the stores landing. Desktop/mobile captures and the full/focused comparisons above were refreshed after this change and opened together with the selected source. No new actionable P0/P1/P2 differences were found.
-- Focused typography, hero and icon-strip comparison: [hero after fixes](docs/services-evidence/hero-after.jpg).
-- Responsive adaptation: [390-pixel mobile](docs/services-evidence/mobile.jpg). No separate mobile target was supplied; copy stacks above imagery with readable type and horizontally scrollable service navigation. Browser geometry also checked at 360, 768 and 1440 pixels.
+Source visual truth: [selected Minimal reference](docs/social-design-evidence/reference.jpg), originally C:/Users/User/.codex/generated_images/01a2268d-09c5-7691-8a3d-e8b926d48625/exec-9d3d128a-30e2-42f3-876b-553325483896.png (772 × 2036; prompt specified 1440px desktop width).
 
-## Findings and comparison history
+Implementation: localhost Next.js route, captured with Codex in-app browser. CSS viewport 1440 × 1000; native full-page screenshot 1424 × 4547, CSS content width 1424.8, approximately 1× density with scrollbar excluded. [Full-view combined comparison](docs/social-design-evidence/comparison-full.jpg) proportionally normalizes implementation to 772 × 2465. No aspect ratio stretching or height matching. State: Arabic RTL, light theme, all artwork loaded, six FAQ items closed.
 
-1. [P2, resolved] Initial hero copy sat too low, store title was oversized, and featured section began too low. Evidence: iteration 1. Changed hero asymmetric padding and paragraph spacing, reduced store/secondary title sizes, and reduced icon-strip and featured padding. Recaptured and compared iteration 2 plus the focused hero. Header, hero boundary, icon strip, and featured image now follow the selected proportions; no actionable P0/P1/P2 remains.
-2. [Expected] Real catalog descriptions and the configured website price (500 QAR monthly) are retained. The website row is taller than the illustrative mock. Store price comes from the existing Qatar configuration (3,000 QAR annually). No competitor-only capabilities, metrics or product lines were added.
-3. [Expected] Generated device photographs reproduce the selected subject, lighting, travertine, leaves and palette; tiny content inside device screens differs. Images are labeled illustrative. Existing Lusail logo is preserved; standard Heroicons SVG assets include their license.
+The full-page export was refreshed with a tall logical viewport (browser capped at 4096px) to paint offscreen imagery. It shows an unfocused hidden skip-link export artifact and Next development badge. Read-only DOM verified skip link top -80px and focus false. The separate [neutral hero viewport comparison](docs/social-design-evidence/comparison-hero.jpg) has scrollY 0, BODY focus, and no visible skip link. These artifacts are not production content.
+
+[390px mobile evidence](docs/social-design-evidence/mobile.jpg); 768px tablet and 320px narrow screens were also inspected. No horizontal overflow or unusable controls. At 320px, document scroll width was 305px with browser scrollbar. Original captures and earlier comparisons remain under the task workspace outputs/social-design-*.
+
+## Findings and iteration history
+
+Initial comparison found P2 typography/hierarchy drift: desktop copy, lead and primary actions appeared too small after density normalization; hero copy sat too low. Evidence: workspace outputs/social-design-comparison-full-v1.jpg and comparison-hero-v1.jpg, both combining source and browser capture.
+
+Fix: desktop body 20px, lead 28px, primary/FAQ summary 22px, button minimum height 64px. Explicit hero copy alignment and adjusted hero padding. Smaller-screen overrides preserve readable proportions.
+
+Post-fix full and focused comparisons linked above were opened and reviewed together. Heading wrapping, hero proportions, imagery, restrained surfaces, section sequence and action hierarchy preserve the selected design. No actionable P0/P1/P2 findings remain.
 
 ## Required fidelity surfaces
 
-- Fonts/typography: existing IBM Plex Sans Arabic, 700 display weight and readable body/UI weights; two-line hero heading preserved, correct RTL order, no clipping. Minor font-outline differences from generated reference remain P3.
-- Spacing/layout: ivory masthead, full-bleed hero, five-item strip, right-edge store photo, left copy, then open editorial rows with landscape thumbnails. Mobile stacks content; body scrollWidth equals clientWidth at 360/390/768/1440.
-- Colors/tokens: forest `#12392b`, ivory `#faf8f4`, bronze `#91652e`; readable dark copy and white primary-button labels. No added gradients or synthetic art.
-- Images/assets: six WebP photographs, correct crop/aspect ratio, responsive sizes, preloaded hero and lazy supporting images. No broken images, placeholders or custom vector drawings.
-- Copy/content: five existing services, correct request/detail URLs, Qatar pricing, illustrative-image note and process steps. No invented customers, reviews or integration-success claims.
+- Fonts: computed IBM Plex Sans Arabic, weights 400–700. H1 78px desktop with responsive scaling; content copy 20px desktop / 16px smaller screens. Arabic wrapping and punctuation remain legible; no truncation.
+- Spacing/layout: split hero, three-format gallery, benefit list, deliverable rows, pale four-step band, quote/checklist, FAQ rows and final CTA retained. Mobile stacks with 20px side margins. No nested cards or heavy decorative surfaces.
+- Colors/tokens: forest #12392b, near-white #fafaf8, muted #4e544f, neutral rules, restrained bronze step/focus accents. Keyboard outlines visible; reduced motion respected.
+- Images: four individual generated WebPs reproduce skincare hero, launch, carousel and architectural story subjects. Embedded artwork typography remains raster. No CSS/div/SVG artwork substitutes. Existing LusailMark and standard Heroicons retained, native asset aspect ratios and descriptive Arabic alternatives provided. All four loaded and were visually inspected.
+- Copy: same headings and section roles; scope, optional copy/templates/source files, languages, reviews and quote preparation are intentionally expanded for the user's request for more detail. This lengthens the page without changing the visual system. Examples explicitly illustrative; no invented clients, prices, guarantees, deadlines or results.
 
-## Interaction and accessibility checks
+## Interactions and verification boundary
 
-- Hero/process anchors and all five service-anchor targets exist; process CTA navigates to its section.
-- Website request CTA opens the correct existing assistant; choosing a website type advances from 0 to 1 of 10 answers. No final order submitted.
-- Semantic headings/landmarks, image alternatives, descriptive request link labels, visible focus styles and reduced-motion support are present.
-- Browser console check found no errors. Next dev emitted an existing smooth-scroll advisory during route transition, outside this catalog-only change.
-- Database delivery/admin tracking remain separate from visual acceptance and depend on previously pending Supabase/Turnstile configuration.
+- Primary CTA visibly opened /services/request?service=social-design with heading “طلب تصميم منشورات التواصل” and first question about platforms/sizes. No order submitted.
+- Format links and “ما الذي تحصل عليه؟” navigate to actual sections.
+- FAQ pointer open/close works. Enter sets the first details open attribute; Enter closes it. All six closed for final comparison.
+- Console error scan returned an empty array after navigation/interactions. 1440px desktop, 768px tablet, 390px mobile and 320px narrow layouts were inspected.
+- Real submission/admin follow-up still depends on earlier Supabase/Turnstile setup and is not claimed as verified by this page change.
 
 ## Implementation checklist
 
-- [x] Implement selected first design on existing route.
-- [x] Preserve service data, prices and request/detail navigation.
-- [x] Compare full view and focused regions; fix P2 differences and recapture.
-- [x] Check desktop, tablet, mobile, image loading and assistant entry.
+- [x] Exact selected visual resolved; individual assets placed.
+- [x] Responsive design and detailed credible copy implemented.
+- [x] Full and focused combined comparison performed.
+- [x] P2 issues fixed, revised comparison reviewed.
+- [x] FAQ, anchors, request navigation and console checked.
 
-## Follow-up polish
-
-- [P3] Generated reference font contours and arrow details differ slightly from installed typeface/current buttons; hierarchy and usability are preserved.
+P3 follow-up: tiny supplied masthead spacing and exact generated artwork lettering differ from the mock. Live brand components and production readability are retained. Build/crawl/performance evidence is recorded separately; visual QA does not assert backend delivery or conversion uplift.
 
 final result: passed
