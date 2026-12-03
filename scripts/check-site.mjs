@@ -193,7 +193,10 @@ await mapLimit(urls, async (url) => {
   }
   for (const m of html.matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)) if (!m[1].includes('#')) links.add(m[1].replace(/&amp;/g,'&'));
   for (const m of html.matchAll(/<img\b[^>]*>/g)) {
-    assert(/alt="[^"]+"/.test(m[0]), `Image without meaningful alt: ${url}`);
+    // Explicitly hidden decorative icons use empty alt so assistive technology
+    // does not repeat the adjacent control label. Content images still need text.
+    const decorative = /\balt=""/.test(m[0]) && /\baria-hidden="true"/.test(m[0]);
+    assert(decorative || /alt="[^"]+"/.test(m[0]), `Image without meaningful alt: ${url}`);
     const src = m[0].match(/src="([^"]+)"/)?.[1]?.replace(/&amp;/g,'&'); if(src) images.add(src);
   }
   } catch(error) {
