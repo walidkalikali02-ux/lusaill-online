@@ -46,4 +46,6 @@ Post-fix full and focused comparisons linked above were opened and reviewed toge
 
 P3 follow-up: tiny supplied masthead spacing and exact generated artwork lettering differ from the mock. Live brand components and production readability are retained. Build/crawl/performance evidence is recorded separately; visual QA does not assert backend delivery or conversion uplift.
 
+Production follow-up: the neutral 1280px browser viewport revealed a third headline line and a lower first CTA. A font-size-only breakpoint at 1101–1439px now retains the two-line headline in that range; the selected 1440px design and mobile layout are unchanged. Post-fix browser checks at 1280, 1366 and 1440px all showed two heading lines and no overflow. At 1280px the H1 is 64px / 90.88px line height, 181.75px total height; the primary CTA ends at 654px, inside a 720px-high viewport. Evidence: task workspace outputs/social-heading-fit.jpg. This resolves the follow-up P2 finding; no P0/P1/P2 findings remain.
+
 final result: passed
