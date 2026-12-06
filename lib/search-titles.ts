@@ -149,3 +149,4 @@ const evergreenPrefixes = ["forms-", "slides-", "sheets-", "docs-", "windows-", 
 export const searchTitles: Record<string, string> = Object.fromEntries(Object.entries(editionTitles).map(([slug, title]) => [slug, evergreenPrefixes.some((prefix) => slug.startsWith(prefix)) ? title.replace(/ 2026(?=:)/u, "") : title]));
 
 searchTitles["old-rent-housing-post-office"] = "السكن البديل عبر البريد: تحقق من إتاحة التقديم";
+searchTitles["electricity-bill-saudi"] = "فاتورة الكهرباء في السعودية: الاستعلام والسداد";
