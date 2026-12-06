@@ -31,4 +31,18 @@ export const curatedWebMedia: Record<string, CuratedWebImage[]> = {
       licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
     },
   ],
+  "electricity-bill-saudi": [
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Meter_for_Electricity.jpg",
+    "alt": "عداد كهرباء مصور في ماكاو",
+    "caption": "صورة عامة لعداد في ماكاو، وليست عدادًا سعوديًا أو شاشة تطبيق؛ لا تمثل رقم حساب صالحًا للاستعلام في السعودية. عرض دون تعديل من لوسيل.",
+    "step": 1,
+    "width": 720,
+    "height": 960,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meter_for_Electricity.jpg",
+    "author": "Pauloleong2002",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+],
 };
