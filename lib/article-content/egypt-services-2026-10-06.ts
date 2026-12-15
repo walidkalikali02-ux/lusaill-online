@@ -296,10 +296,10 @@ const takafulWarning = {
   checkedAt: "2026-11-10",
 };
 
-const takafulNovemberPayment = {
-  label: "وزارة التضامن الاجتماعي: إعلان صرف نوفمبر 2026 ابتداءً من 15 نوفمبر",
-  url: "https://www.moss.gov.eg/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%AA%D8%B6%D8%A7%D9%85%D9%86-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A-%D8%B5%D8%B1%D9%81-%D8%AA%D9%83%D8%A7%D9%81%D9%84-%D9%88%D9%83%D8%B1%D8%A7%D9%85%D8%A9-%D8%B9%D9%86-%D8%B4%D9%87%D8%B1-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1-%D8%A8%D9%82%D9%8A%D9%85%D8%A9-%D8%AA%D8%B2%D9%8A%D8%AF-%D8%B9%D9%84%D9%89-4-%D9%85%D9%84%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AC%D9%86%D9%8A%D9%87-%D8%BA%D8%AF%D8%A7/",
-  checkedAt: "2026-11-21",
+const takafulDecemberPayment = {
+  label: "وزارة التضامن الاجتماعي: إعلان صرف ديسمبر 2026 ابتداءً من 15 ديسمبر",
+  url: "https://www.moss.gov.eg/المركز-الإعلامي/الأخبار/التضامن-الاجتماعي-صرف-تكافل-وكرامة-عن-شهر-ديسمبر-بقيمة-تزيد-على-4-مليارات-جنيه-اليوم/",
+  checkedAt: "2026-12-15",
 };
 
 export const egyptServiceGuides = specs.map((spec) => {
@@ -308,14 +308,14 @@ export const egyptServiceGuides = specs.map((spec) => {
 
   return {
     ...guide,
-    updatedAt: takafulNovemberPayment.checkedAt,
+    updatedAt: takafulDecemberPayment.checkedAt,
     summaryTable: [
       ...(guide.summaryTable ?? []),
-      { label: "صرف نوفمبر 2026", value: "أعلنت الوزارة بدء الصرف الأحد 15 نوفمبر 2026 عبر ماكينات الصراف الآلي للبنوك. راجع حالة بطاقتك إذا تعذر الصرف." },
+      { label: "صرف ديسمبر 2026", value: "أعلنت الوزارة بدء الصرف الثلاثاء 15 ديسمبر 2026 عبر ماكينات الصراف الآلي للبنوك. راجع حالة بطاقتك إذا تعذر الصرف." },
     ],
     faqs: [
       ...(guide.faqs ?? []),
-      { question: "ماذا أفعل إذا تعذر صرف مستحقات نوفمبر 2026؟", answer: "أعلنت الوزارة بدء الصرف في 15 نوفمبر 2026. افحص حالة البطاقة والسبب في بوابة الاستعلام والشكاوى الرسمية. إذا ظهر نقص مستند، راجع الوحدة المختصة. وإذا احتجت إلى شكوى، اذكر الشهر والحالة الظاهرة واحتفظ برقم المتابعة. موعد بدء الصرف العام لا يثبت استحقاق كل بطاقة." },
+      { question: "ماذا أفعل إذا تعذر صرف مستحقات ديسمبر 2026؟", answer: "أعلنت الوزارة بدء الصرف في 15 ديسمبر 2026. افحص حالة البطاقة والسبب في بوابة الاستعلام والشكاوى الرسمية. إذا ظهر نقص مستند، راجع الوحدة المختصة. وإذا احتجت إلى شكوى، اذكر الشهر والحالة الظاهرة واحتفظ برقم المتابعة. موعد بدء الصرف العام لا يثبت استحقاق كل بطاقة." },
     ],
     steps: [
       ...(guide.steps ?? []),
@@ -325,6 +325,6 @@ export const egyptServiceGuides = specs.map((spec) => {
         sourceUrl: takafulWarning.url,
       },
     ],
-    sources: [...(guide.sources ?? []), takafulWarning, takafulNovemberPayment],
+    sources: [...(guide.sources ?? []), takafulWarning, takafulDecemberPayment],
   };
 });
