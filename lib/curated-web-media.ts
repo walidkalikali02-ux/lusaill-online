@@ -45,4 +45,18 @@ export const curatedWebMedia: Record<string, CuratedWebImage[]> = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
 ],
+  "electricity-bill-uae": [
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e8/20250210_Electronic_electricity_meter.jpg",
+    "alt": "عداد إلكتروني يعرض قراءة الطاقة؛ صورة عامة وليست لعداد إماراتي محدد",
+    "caption": "صورة توضيحية لعداد إلكتروني تميّز قراءة الطاقة عن قيمة المطالبة؛ ليست واجهة استعلام أو نموذجًا معتمدًا لدى مزود إماراتي. معروضة دون تعديل من لوسيل.",
+    "step": 5,
+    "width": 2215,
+    "height": 3637,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20250210_Electronic_electricity_meter.jpg",
+    "author": "Rakoon",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+],
 };
