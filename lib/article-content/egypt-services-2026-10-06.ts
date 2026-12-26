@@ -304,6 +304,34 @@ const takafulDecemberPayment = {
 
 export const egyptServiceGuides = specs.map((spec) => {
   const guide = makeGuide(spec);
+  if (spec.slug === "insurance-deductions-inquiry") {
+    const announcement = {
+      label: "الهيئة القومية للتأمين الاجتماعي: حدود أجر الاشتراك اعتبارًا من يناير 2027",
+      url: "https://www.nosi.gov.eg/ar/News/Pages/2026-12-22.aspx",
+      checkedAt: "2026-12-26",
+    };
+    return {
+      ...guide,
+      updatedAt: announcement.checkedAt,
+      summaryTable: [
+        ...(guide.summaryTable ?? []),
+        { label: "حدود أجر الاشتراك من يناير 2027", value: "أعلنت الهيئة حدًا أدنى 3200 جنيه وأقصى 19300 جنيه لأجر الاشتراك. هذه حدود للأجر التأميني وليست قيمة المعاش المنصرف." },
+      ],
+      steps: [
+        ...(guide.steps ?? []),
+        {
+          title: "راجع الفترة عند مقارنة الاستقطاع في 2027",
+          detail: "وفق إعلان الهيئة في 22 ديسمبر 2026، تصبح حدود أجر الاشتراك 3200 و19300 جنيه اعتبارًا من 1 يناير 2027. وتصبح نسبة تأمين الشيخوخة والعجز والوفاة 22%، منها 9.5% على المؤمن عليه و12.5% على صاحب العمل. قارن الفترة والأجر المسجل قبل تفسير الفرق؛ هذه النسبة تخص هذا الفرع من التأمين ولا تمثل بالضرورة جميع استقطاعات الأجر.",
+          sourceUrl: announcement.url,
+        },
+      ],
+      faqs: [
+        ...(guide.faqs ?? []),
+        { question: "هل 3200 جنيه هو الحد الأدنى للمعاش في 2027؟", answer: "لا. الرقم هو الحد الأدنى لأجر الاشتراك التأميني المعلن بدءًا من يناير 2027. يختلف أجر الاشتراك عن قيمة المعاش المستحق؛ راجع الهيئة لمعرفة قيمة حالتك." },
+      ],
+      sources: [...(guide.sources ?? []), announcement],
+    };
+  }
   if (spec.slug !== "takaful-karama-inquiry-complaint") return guide;
 
   return {
