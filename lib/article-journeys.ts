@@ -1,5 +1,6 @@
 // Task membership is keyed by stable topic ID, never by array position.
 export const articleJourneysBySlug: Record<string, string[]> = {
+  "electricity-qatar": ["electricity-bill-qatar"],
   "electricity-uae": ["electricity-bill-uae"],
   "electricity-saudi": ["electricity-bill-saudi"],
   "tax-registration": ["tax-card-first-time-egypt", "simplified-tax-registration-egypt", "tax-registration-data-update", "tax-card-lost-damaged-replacement", "vat-registration-status-certificate", "tax-basic-data-certificate", "tax-registration-reactivation", "tax-registration-cancel-suspend"],

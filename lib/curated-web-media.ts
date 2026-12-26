@@ -59,4 +59,18 @@ export const curatedWebMedia: Record<string, CuratedWebImage[]> = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 ],
+  "electricity-bill-qatar": [
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/1/18/Energiezaehler_mit_MID-Kennzeichnung.png",
+    "alt": "عداد طاقة كهربائية يحمل علامات kWh وسهمًا نحو بياناته الفنية؛ نموذج عام",
+    "caption": "عداد طاقة عام يوضح اختلاف بيانات الجهاز ووحدات القياس عن رقم الحساب ومبلغ الدفع؛ ليس عداد كهرماء أو واجهة قطرية. السهم من الصورة الأصلية، دون تعديل من لوسيل.",
+    "step": 5,
+    "width": 842,
+    "height": 840,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Energiezaehler_mit_MID-Kennzeichnung.png",
+    "author": "ANKAWÜ",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+],
 };
