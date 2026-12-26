@@ -1,6 +1,7 @@
 // Explicit service-first search titles; 2026 describes this edition, not a new source review.
 // Keep full descriptive H1s and factual Article headlines.
 const editionTitles: Record<string, string> = {
+  "electricity-bill-qatar": "فاتورة الكهرباء في قطر: الاستعلام والسداد",
   "electricity-bill-uae": "فاتورة الكهرباء في الإمارات: الاستعلام والسداد",
   "rice-food-poisoning": "تسمم الأرز المطبوخ: الحفظ وإعادة التسخين الآمن",
   "prevent-food-poisoning-at-home": "الوقاية من التسمم الغذائي بالمنزل: الحفظ والطهي",
