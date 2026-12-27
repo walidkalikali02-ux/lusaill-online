@@ -15,6 +15,8 @@ export type ArticleSeed = {
 // volume/kd are the plan's estimates, not live data — re-verify before publishing.
 export const articleSeeds: ArticleSeed[] = [
   // Requested electricity plan; search demand unmeasured. Official sources reviewed 2026-12-27.
+  {"id":338,"clusterCode":"A","group":"bonus","title":"فاتورة الكهرباء في الأردن: الاستعلام والسداد حسب الشركة","keyword":"فاتورة الكهرباء في الأردن","volume":0,"kd":null,"month":1},
+  // Requested electricity plan; search demand unmeasured. Official sources reviewed 2026-12-27.
   {"id":337,"clusterCode":"A","group":"bonus","title":"فاتورة الكهرباء في البحرين: الاستعلام والسداد وقنوات الهيئة","keyword":"فاتورة الكهرباء في البحرين","volume":0,"kd":null,"month":1},
   // Requested electricity plan; search demand unmeasured. Official sources reviewed 2026-12-27.
   {"id":336,"clusterCode":"A","group":"bonus","title":"فاتورة الكهرباء في عُمان: الاستعلام والسداد وثابت والتقسيط","keyword":"فاتورة الكهرباء في عُمان","volume":0,"kd":null,"month":1},

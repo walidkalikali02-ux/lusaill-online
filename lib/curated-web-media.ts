@@ -115,4 +115,18 @@ export const curatedWebMedia: Record<string, CuratedWebImage[]> = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 ],
+  "electricity-bill-jordan": [
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/4f/StromzaehlerH2a.jpg",
+    "alt": "عداد كهرباء بقراءة طاقة وعلامات تعريف؛ صورة عامة وليست لعداد أردني موثق",
+    "caption": "صورة عامة توضح موضع قراءة الطاقة وتميزها عن بيانات تعريف الجهاز؛ ليست شاشة حساب أو عدادًا أردنيًا موثقًا. عرض دون تعديل من لوسيل؛ التمويه ظاهر في الملف الأصلي.",
+    "step": 3,
+    "width": 1179,
+    "height": 1500,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:StromzaehlerH2a.jpg",
+    "author": "HelgeRieder",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+],
 };

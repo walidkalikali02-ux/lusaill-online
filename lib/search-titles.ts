@@ -1,6 +1,7 @@
 // Explicit service-first search titles; 2026 describes this edition, not a new source review.
 // Keep full descriptive H1s and factual Article headlines.
 const editionTitles: Record<string, string> = {
+  "electricity-bill-jordan": "فاتورة الكهرباء في الأردن: الاستعلام والسداد",
   "electricity-bill-bahrain": "فاتورة الكهرباء في البحرين: الاستعلام والسداد",
   "electricity-bill-oman": "فاتورة الكهرباء في عُمان: الاستعلام والسداد",
   "electricity-bill-kuwait": "فاتورة الكهرباء في الكويت: الاستعلام والسداد",
