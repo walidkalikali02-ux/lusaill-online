@@ -87,4 +87,18 @@ export const curatedWebMedia: Record<string, CuratedWebImage[]> = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 ],
+  "electricity-bill-oman": [
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/4f/StromzaehlerH2a.jpg",
+    "alt": "عداد كهرباء بقراءة طاقة وعلامة معايرة؛ نموذج عام وليس حسابًا عُمانيًا",
+    "caption": "صورة عامة تبين قراءة الطاقة وبيانات الجهاز؛ ليست عدادًا عُمانيًا محددًا أو شاشة حساب نماء. عرض دون تعديل من لوسيل، مع إبقاء الطمس الموجود في أصل الصورة.",
+    "step": 3,
+    "width": 1179,
+    "height": 1500,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:StromzaehlerH2a.jpg",
+    "author": "HelgeRieder",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+],
 };

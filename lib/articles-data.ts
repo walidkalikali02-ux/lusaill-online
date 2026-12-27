@@ -14,6 +14,8 @@ export type ArticleSeed = {
 // Transcribed verbatim from the keyword plan (OpenSEO / DataForSEO, أغسطس ٢٠٢٦).
 // volume/kd are the plan's estimates, not live data — re-verify before publishing.
 export const articleSeeds: ArticleSeed[] = [
+  // Requested electricity plan; search demand unmeasured. Official sources reviewed 2026-12-27.
+  {"id":336,"clusterCode":"A","group":"bonus","title":"فاتورة الكهرباء في عُمان: الاستعلام والسداد وثابت والتقسيط","keyword":"فاتورة الكهرباء في عُمان","volume":0,"kd":null,"month":1},
   // Requested electricity plan; search demand unmeasured. Official sources reviewed 2026-12-26.
   {"id":335,"clusterCode":"A","group":"bonus","title":"فاتورة الكهرباء في الكويت: الاستعلام والسداد والتقسيط","keyword":"فاتورة الكهرباء في الكويت","volume":0,"kd":null,"month":1},
   // Requested electricity plan; search demand unmeasured. Official sources reviewed 2026-12-26.
