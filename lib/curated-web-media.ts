@@ -101,4 +101,18 @@ export const curatedWebMedia: Record<string, CuratedWebImage[]> = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 ],
+  "electricity-bill-bahrain": [
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e8/20250210_Electronic_electricity_meter.jpg",
+    "alt": "عداد إلكتروني بقراءة طاقة؛ نموذج عام وليس حسابًا أو عدادًا بحرينيًا موثقًا",
+    "caption": "صورة عامة تميّز قراءة الطاقة وبيانات الجهاز عن مرجع الحساب ومبلغ الدفع؛ ليست واجهة للهيئة أو عدادًا بحرينيًا موثقًا. عرض دون تعديل من لوسيل.",
+    "step": 3,
+    "width": 2215,
+    "height": 3637,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20250210_Electronic_electricity_meter.jpg",
+    "author": "Rakoon",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+],
 };

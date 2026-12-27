@@ -1,3 +1,4 @@
+import { bahrainElectricityGuides } from "./electricity-bahrain-2026-12-27";
 import { omanElectricityGuides } from "./electricity-oman-2026-12-27";
 import { kuwaitElectricityGuides } from "./electricity-kuwait-2026-12-26";
 import { qatarElectricityGuides } from "./electricity-qatar-2026-12-26";
@@ -38,7 +39,7 @@ import { androidGuidesB } from "./android-guides-2026-09-30-b";
 import { editorialRefreshNov22 } from "./editorial-refresh-2026-11-22";
 
 // Add substantive articles here. Indexability is automatic, independent of editorial status; retain real source review dates.
-const overrides: ArticleContentOverride[] = [...omanElectricityGuides, ...kuwaitElectricityGuides, ...qatarElectricityGuides, ...uaeElectricityGuides, ...saudiElectricityGuides, ...kingsoftExcelRecovery, ...taxRegistrationGuidesOct22, ...consumerProtectionGuidesOct21, ...passportGuidesOct20, ...workPermitMilitaryGuidesOct19, ...civilStatusGuidesOct18, ...civilStatusGuidesOct17, ...civilStatusGuidesOct16, ...drivingLicenseGuidesOct15, ...telecomGuidesOct14, ...telecomGuidesOct13, ...telecomGuidesOct12, ...electricityConsumerGuidesOct11, ...electricityProcedureGuidesOct10, ...electricityCompanyGuidesOct9, ...consularGuidesOct8, ...consularGuides, ...electricityKeywordGuides, ...digitalGuides, ...dailyGuides, ...housingGuides, ...rationGuides, ...civilGuides, ...trafficGuides, ...androidGuidesA, ...androidGuidesB, ...chromeGuides, ...windowsGuides, ...googleEditorGuides, ...googleFormsSlidesGuides, ...egyptServiceGuides];
+const overrides: ArticleContentOverride[] = [...bahrainElectricityGuides, ...omanElectricityGuides, ...kuwaitElectricityGuides, ...qatarElectricityGuides, ...uaeElectricityGuides, ...saudiElectricityGuides, ...kingsoftExcelRecovery, ...taxRegistrationGuidesOct22, ...consumerProtectionGuidesOct21, ...passportGuidesOct20, ...workPermitMilitaryGuidesOct19, ...civilStatusGuidesOct18, ...civilStatusGuidesOct17, ...civilStatusGuidesOct16, ...drivingLicenseGuidesOct15, ...telecomGuidesOct14, ...telecomGuidesOct13, ...telecomGuidesOct12, ...electricityConsumerGuidesOct11, ...electricityProcedureGuidesOct10, ...electricityCompanyGuidesOct9, ...consularGuidesOct8, ...consularGuides, ...electricityKeywordGuides, ...digitalGuides, ...dailyGuides, ...housingGuides, ...rationGuides, ...civilGuides, ...trafficGuides, ...androidGuidesA, ...androidGuidesB, ...chromeGuides, ...windowsGuides, ...googleEditorGuides, ...googleFormsSlidesGuides, ...egyptServiceGuides];
 
 export const publishedContent: Map<number, ArticleContentOverride> = new Map(
   overrides.map((override) => [override.id, override]),
