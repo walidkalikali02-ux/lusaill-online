@@ -129,4 +129,18 @@ export const curatedWebMedia: Record<string, CuratedWebImage[]> = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 ],
+  "electricity-bill-lebanon": [
+  {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Electricity_meter.JPG/960px-Electricity_meter.JPG",
+    "alt": "عداد بقراءة طاقة ميكانيكية وبيانات تعريف مستقلة؛ صورة عامة وليست لعداد لبناني موثق",
+    "caption": "صورة عامة توضح الفرق بين نافذة قراءة الطاقة وأرقام تعريف الجهاز؛ ليست واجهة استعلام أو عدادًا لبنانيًا موثقًا. نسخة ويكيميديا مصغرة دون قص أو تعديل للمحتوى من لوسيل.",
+    "step": 3,
+    "width": 960,
+    "height": 720,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electricity_meter.JPG",
+    "author": "Editor abcdef",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+],
 };
