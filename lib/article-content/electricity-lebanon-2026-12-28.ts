@@ -210,7 +210,7 @@ export const lebanonElectricityGuides: ArticleContentOverride[] = [
       },
       {
         "label": "كهرباء زحلة: الفواتير والسداد",
-        "url": "http://www.edz.com.lb/Services/Billing_Information",
+        "url": "https://www.edz.com.lb/Services/Billing_Information",
         "checkedAt": "2026-12-28"
       },
       {
