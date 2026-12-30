@@ -143,4 +143,18 @@ export const curatedWebMedia: Record<string, CuratedWebImage[]> = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 ],
+  "electricity-bill-iraq": [
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e8/20250210_Electronic_electricity_meter.jpg",
+    "alt": "عداد إلكتروني ونافذة قراءة طاقة؛ صورة عامة وليست عدادًا عراقيًا موثقًا",
+    "caption": "صورة عامة تميز نافذة قراءة الطاقة عن بيانات تعريف الجهاز؛ ليست شاشة دفع أو عدادًا عراقيًا موثقًا. عرض دون تعديل من لوسيل.",
+    "step": 3,
+    "width": 2215,
+    "height": 3637,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20250210_Electronic_electricity_meter.jpg",
+    "author": "Rakoon",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+],
 };
