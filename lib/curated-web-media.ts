@@ -171,4 +171,18 @@ export const curatedWebMedia: Record<string, CuratedWebImage[]> = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 ],
+  "electricity-bill-algeria": [
+  {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Electricity_meter.JPG/960px-Electricity_meter.JPG",
+    "alt": "عداد بقراءة طاقة ميكانيكية وبيانات جهاز مستقلة؛ صورة عامة وليست لعداد جزائري موثق",
+    "caption": "صورة عامة تميز نافذة قراءة الطاقة عن أرقام تعريف الجهاز؛ ليست شاشة دفع أو عدادًا جزائريًا موثقًا. نسخة ويكيميديا مصغرة دون قص أو تعديل للمحتوى من لوسيل.",
+    "step": 2,
+    "width": 960,
+    "height": 720,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electricity_meter.JPG",
+    "author": "Editor abcdef",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+],
 };
