@@ -157,4 +157,18 @@ export const curatedWebMedia: Record<string, CuratedWebImage[]> = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 ],
+  "electricity-bill-morocco": [
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/4f/StromzaehlerH2a.jpg",
+    "alt": "عداد كهرباء بنافذة قراءة طاقة وعلامات تعريف؛ صورة عامة وليست لعداد مغربي موثق",
+    "caption": "صورة عامة تميز قراءة الطاقة عن بيانات تعريف الجهاز؛ ليست شاشة أداء أو عدادًا مغربيًا موثقًا. عرض دون تعديل من لوسيل؛ التمويه موجود في الملف الأصلي.",
+    "step": 3,
+    "width": 1179,
+    "height": 1500,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:StromzaehlerH2a.jpg",
+    "author": "HelgeRieder",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+],
 };
