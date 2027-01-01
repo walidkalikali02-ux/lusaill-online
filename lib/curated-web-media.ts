@@ -185,4 +185,18 @@ export const curatedWebMedia: Record<string, CuratedWebImage[]> = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 ],
+  "electricity-bill-tunisia": [
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e8/20250210_Electronic_electricity_meter.jpg",
+    "alt": "عداد إلكتروني بنافذة قراءة طاقة وبيانات تعريف؛ صورة عامة وليست لعداد تونسي موثق",
+    "caption": "صورة عامة توضح الفرق بين نافذة الطاقة وبيانات تعريف الجهاز؛ ليست شاشة خلاص أو عدادًا تونسيًا موثقًا. عرض دون تعديل من لوسيل.",
+    "step": 3,
+    "width": 2215,
+    "height": 3637,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20250210_Electronic_electricity_meter.jpg",
+    "author": "Rakoon",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+],
 };
