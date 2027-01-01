@@ -199,4 +199,18 @@ export const curatedWebMedia: Record<string, CuratedWebImage[]> = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 ],
+  "electricity-bill-libya": [
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/4f/StromzaehlerH2a.jpg",
+    "alt": "عداد كهرباء بنافذة قراءة طاقة وبيانات تعريف؛ صورة عامة وليست لعداد ليبي موثق",
+    "caption": "صورة عامة توضح الفرق بين نافذة قراءة الطاقة وأرقام تعريف الجهاز؛ ليست شاشة شحن أو عدادًا ليبيًا موثقًا. عرض دون تعديل من لوسيل؛ التمويه موجود في الملف الأصلي.",
+    "step": 3,
+    "width": 1179,
+    "height": 1500,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:StromzaehlerH2a.jpg",
+    "author": "HelgeRieder",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+],
 };
