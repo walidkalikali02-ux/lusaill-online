@@ -213,4 +213,18 @@ export const curatedWebMedia: Record<string, CuratedWebImage[]> = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 ],
+  "electricity-bill-mauritania": [
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/4f/StromzaehlerH2a.jpg",
+    "alt": "عداد كهرباء بنافذة قراءة الطاقة وبيانات التعريف؛ مثال عام وليس عداد صوملك موثقًا",
+    "caption": "صورة عامة تبيّن الفرق بين مؤشر الطاقة وأرقام تعريف الجهاز، وليست شاشة خدمة أو عدادًا موريتانيًا موثقًا. دون تعديل من لوسيل؛ التمويه موجود في الملف الأصلي.",
+    "step": 3,
+    "width": 1179,
+    "height": 1500,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:StromzaehlerH2a.jpg",
+    "author": "HelgeRieder",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+],
 };
