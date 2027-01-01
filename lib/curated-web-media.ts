@@ -227,4 +227,18 @@ export const curatedWebMedia: Record<string, CuratedWebImage[]> = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 ],
+  "electricity-bill-sudan": [
+  {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Electricity_meter.JPG/960px-Electricity_meter.JPG",
+    "alt": "عداد كهرباء بنافذة قراءة ميكانيكية وبيانات تعريف مستقلة؛ صورة عامة وليست لعداد سوداني موثق",
+    "caption": "صورة عامة توضح قراءة الطاقة مقارنة ببيانات تعريف الجهاز، وليست عداد دفع مقدم سودانيًا أو شاشة شحن. نسخة ويكيميديا مصغرة دون قص أو تعديل للمحتوى من لوسيل.",
+    "step": 3,
+    "width": 960,
+    "height": 720,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electricity_meter.JPG",
+    "author": "Editor abcdef",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+],
 };

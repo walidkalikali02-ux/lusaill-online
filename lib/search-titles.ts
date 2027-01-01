@@ -1,6 +1,7 @@
 // Explicit service-first search titles; 2026 describes this edition, not a new source review.
 // Keep full descriptive H1s and factual Article headlines.
 const editionTitles: Record<string, string> = {
+  "electricity-bill-sudan": "فاتورة الكهرباء في السودان: شراء الرصيد والإيصال",
   "electricity-bill-mauritania": "فاتورة الكهرباء في موريتانيا: الاستعلام والسداد",
   "electricity-bill-libya": "فاتورة الكهرباء في ليبيا: الاستعلام والسداد",
   "electricity-bill-tunisia": "فاتورة الكهرباء في تونس: الاستعلام والخلاص",
